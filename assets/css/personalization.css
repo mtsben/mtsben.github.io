@@ -148,6 +148,10 @@
   height: calc(100% - 0.75rem);
 }
 
+.beyond-page .aviation-heading-image {
+  object-position: center bottom;
+}
+
 .homepage .dashboard-intro .action-link {
   color: var(--site-nav-accent);
 }
@@ -304,6 +308,10 @@
   .aviation-heading { min-height: 3.75rem; }
   .aviation-heading .aviation-heading-image { width: 46%; opacity: 0.55; }
   .page-header.aviation-heading:not(.dashboard-heading) .aviation-heading-image { height: min(100%, 4.5rem); }
+  .beyond-page .page-header.aviation-heading .aviation-heading-image {
+    height: 2.3rem;
+    opacity: 0.48;
+  }
 
   /* The portrait joins the introduction instead of filling a separate screen. */
   .homepage .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }

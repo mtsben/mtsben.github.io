@@ -156,6 +156,27 @@ body:has(.site-header) {
   text-underline-offset: 0.2em;
 }
 
+@media (min-width: 960px) and (any-pointer: fine) and (any-hover: hover) {
+  .homepage:has(> .app-layout > .site-header) {
+    --site-gutter: clamp(1.5rem, 2.5vw, 2rem);
+    background: var(--bg-dark);
+  }
+
+  .homepage.portfolio-page:has(> .app-layout > .site-header) {
+    background: var(--site-nav-surface);
+  }
+
+  .app-layout:has(> .site-header) {
+    /* Keep 56% of the original side margins (80% × 70%). */
+    width: calc(44% + min(78rem, 100% - 3rem) * 0.56);
+    margin-inline: auto;
+  }
+
+  .app-layout:has(> .site-header) > .main-content:not(.resume-main) {
+    padding-inline: var(--site-gutter);
+  }
+}
+
 @media (max-width: 959px) {
   .site-header-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
