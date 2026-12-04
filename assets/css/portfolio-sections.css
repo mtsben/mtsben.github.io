@@ -191,7 +191,8 @@
   aspect-ratio: 9 / 16;
 }
 
-.portfolio-feature-media--photos {
+.portfolio-feature-media--photos,
+.portfolio-feature-media--research {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -228,6 +229,10 @@
   object-fit: contain;
   border: 0;
   background: #171d23;
+}
+
+.portfolio-feature-media--research :is(.portfolio-feature-video, .portfolio-feature-image) {
+  aspect-ratio: 23 / 15;
 }
 
 .portfolio-feature-media--square-video .portfolio-feature-video {
