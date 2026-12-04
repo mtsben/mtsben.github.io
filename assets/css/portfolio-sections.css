@@ -1,0 +1,394 @@
+.homepage.portfolio-page {
+  background: #fbfbfa;
+}
+
+.homepage .portfolio-content {
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 4.75rem) clamp(1.5rem, 2.3vw, 2.75rem) 4rem;
+}
+
+.portfolio-layout {
+  --portfolio-ink: #202a34;
+  --portfolio-muted: #55616d;
+  --portfolio-rule: #dce1e4;
+  --portfolio-link: #204a65;
+}
+
+.portfolio-heading {
+  padding-bottom: clamp(1.3rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--portfolio-rule);
+}
+
+.homepage .portfolio-heading .page-title {
+  margin: 0;
+  font-size: clamp(2.55rem, 4.6vw, 4.05rem);
+  font-weight: 800;
+  letter-spacing: -0.052em;
+  line-height: 1.05;
+}
+
+.portfolio-entry {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  padding-block: clamp(1.6rem, 3.4vw, 2.9rem);
+  border-bottom: 1px solid var(--portfolio-rule);
+}
+
+.portfolio-entry-body {
+  min-width: 0;
+}
+
+.portfolio-entry-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.55rem, 2vw, 1.5rem);
+}
+
+.portfolio-entry-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 1vw, 0.85rem);
+}
+
+.portfolio-entry-logos img {
+  display: block;
+  width: auto;
+  height: clamp(1.8rem, 3.1vw, 2.55rem);
+  max-width: clamp(5rem, 16vw, 9.5rem);
+  object-fit: contain;
+}
+
+.portfolio-entry-logos .portfolio-logo--cranfield {
+  height: clamp(3.5rem, 6.2vw, 5.5rem);
+  max-width: 5.5rem;
+}
+
+.portfolio-entry-logos:has(img + img) img {
+  height: clamp(2.25rem, 4.1vw, 3.3rem);
+  max-width: clamp(2.25rem, 7vw, 3.3rem);
+}
+
+.portfolio-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.65rem;
+  margin-bottom: 0.62rem;
+  color: var(--portfolio-muted);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.portfolio-entry-period {
+  font-weight: 600;
+}
+
+.portfolio-entry-place::before {
+  content: "·";
+  margin-right: 0.65rem;
+}
+
+.homepage .portfolio-entry-title {
+  margin: 0;
+  color: var(--portfolio-ink);
+  font-size: clamp(1.5rem, 2.55vw, 2.18rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.homepage .portfolio-entry-role {
+  margin: 0.28rem 0 0;
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.portfolio-entry-copy {
+  margin-top: 0.9rem;
+}
+
+.homepage .portfolio-entry-copy p {
+  margin: 0;
+  color: var(--portfolio-muted);
+  font-size: clamp(0.97rem, 0.85rem + 0.18vw, 1.1rem);
+  line-height: 1.68;
+}
+
+.homepage .portfolio-entry-copy p + p {
+  margin-top: 0.55rem;
+}
+
+.portfolio-entry-copy h3 {
+  margin: 0 0 0.35rem;
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.portfolio-entry-copy p + h3 {
+  margin-top: 1.2rem;
+}
+
+.portfolio-entry-copy p a {
+  color: var(--portfolio-link);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.portfolio-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  color: var(--portfolio-link);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.portfolio-entry-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.portfolio-entry-link:focus-visible {
+  outline: 2px solid var(--portfolio-link);
+  outline-offset: 4px;
+}
+
+.portfolio-entry-feature {
+  row-gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.portfolio-feature-media {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(0.9rem, 2vw, 1.25rem);
+}
+
+.portfolio-feature-media--square-video {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+}
+
+.portfolio-feature-media--portrait {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.portfolio-feature-media--workshop {
+  grid-template-columns: minmax(0, 1fr) repeat(2, clamp(8.5rem, 21%, 16rem));
+}
+
+.portfolio-feature-media--workshop .portfolio-feature-video {
+  aspect-ratio: 9 / 16;
+}
+
+.portfolio-feature-media--photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portfolio-feature-media--photos .portfolio-feature-image {
+  max-height: 25rem;
+  aspect-ratio: 16 / 9;
+}
+
+.portfolio-feature-image--flight-group {
+  object-position: center 75%;
+}
+
+.portfolio-feature-media--photos .portfolio-feature-image--contain {
+  padding: clamp(0.65rem, 2vw, 1.75rem);
+  object-fit: contain;
+  background: #fff;
+}
+
+.portfolio-feature-media figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.portfolio-feature-video,
+.portfolio-feature-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.portfolio-feature-video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 0;
+  background: #171d23;
+}
+
+.portfolio-feature-media--square-video .portfolio-feature-video {
+  aspect-ratio: 1;
+}
+
+.portfolio-feature-media--portrait .portfolio-feature-video {
+  aspect-ratio: 9 / 16;
+}
+
+.portfolio-feature-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9ecee;
+}
+
+.portfolio-feature-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0.55rem;
+  aspect-ratio: 9 / 8;
+}
+
+.portfolio-feature-pair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #e9ecee;
+}
+
+.portfolio-feature-media figcaption {
+  margin-top: 0.5rem;
+  color: var(--portfolio-muted);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 768px) {
+    .portfolio-feature-media--workshop {
+      grid-template-rows: auto auto;
+      align-items: stretch;
+      row-gap: 0.5rem;
+    }
+
+    .portfolio-feature-media--workshop figure {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .portfolio-feature-media--workshop .portfolio-feature-image {
+      contain: size;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .portfolio-feature-media--workshop figcaption {
+      margin-top: 0;
+    }
+  }
+}
+
+.portfolio-photo-credit {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.74rem;
+}
+
+.portfolio-photo-credit a {
+  color: var(--portfolio-link);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.portfolio-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.6rem, 1.3vw, 0.9rem);
+  min-width: 0;
+  max-width: 34rem;
+}
+
+.portfolio-photos:has(figure:nth-child(2)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portfolio-photos figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.portfolio-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 7px;
+  background-color: #e9ecee;
+}
+
+.portfolio-photos:has(figure:nth-child(2)) img {
+  aspect-ratio: 1 / 1;
+}
+
+.portfolio-photos figcaption {
+  margin-top: 0.4rem;
+  color: var(--portfolio-muted);
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.portfolio-layout > .portfolio-entry:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 1120px) {
+  .portfolio-entry:has(.portfolio-photos) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.5rem, 3vw, 2.9rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .homepage .portfolio-content {
+    padding: 1.5rem clamp(1rem, 5vw, 1.5rem) 2.5rem;
+  }
+
+  .homepage .portfolio-heading .page-title {
+    font-size: clamp(2.05rem, 8vw, 2.65rem);
+  }
+
+  .portfolio-entry {
+    gap: 1rem;
+    padding-block: 1.55rem;
+  }
+
+  .portfolio-entry-meta {
+    column-gap: 0.8rem;
+  }
+
+  .portfolio-entry-place::before {
+    content: none;
+  }
+
+  .portfolio-feature-media {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .portfolio-feature-media--workshop figure + figure {
+    width: min(100%, 16rem);
+    margin-inline: auto;
+  }
+
+  .homepage .portfolio-entry-title {
+    font-size: 1.52rem;
+  }
+}

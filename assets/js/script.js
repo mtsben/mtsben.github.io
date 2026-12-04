@@ -1,4 +1,4 @@
-/* script.js - Dashboard layout and bilingual portfolio navigation */
+/* Shared portfolio navigation and interactions. */
 
 const PORTFOLIO_LANGUAGE_KEY = "portfolio-language";
 let lightboxTrigger = null;
@@ -48,68 +48,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const language = isFrenchPortfolioPage() ? "fr" : "en";
   document.documentElement.lang = language;
   initLanguageControls(language);
-  
-  // 1. GESTION AUTOMATIQUE DU MENU ACTIF
-  // Ça permet de surligner le bon onglet dans la sidebar selon la page ouverte
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
-  const navLinks = document.querySelectorAll('.nav-item');
-
-  navLinks.forEach(link => {
-    // On nettoie d'abord (au cas où il y aurait des restes)
-    link.classList.remove('active');
-    
-    // Si le lien correspond à la page actuelle, on l'active
-    if (link.getAttribute('href') === currentPath) {
-      link.classList.add('active');
-    }
-  });
-
-  // 1b. Menu mobile : bouton pour afficher/masquer la navigation
-  const sidebar = document.querySelector('.sidebar');
-  const navContainer = document.querySelector('.nav-links');
-  if (sidebar && navContainer && !sidebar.querySelector('.mobile-menu-toggle')) {
-    const phoneLayout = window.matchMedia('(max-width: 767px)');
-    const menuButton = document.createElement('button');
-    menuButton.type = 'button';
-    menuButton.className = 'mobile-menu-toggle';
-    menuButton.setAttribute('aria-expanded', 'true');
-    if (!navContainer.id) navContainer.id = 'portfolio-navigation';
-    menuButton.setAttribute('aria-controls', navContainer.id);
-    menuButton.innerHTML = '<i class="fas fa-bars"></i> Menu';
-    menuButton.setAttribute('aria-label', language === 'fr' ? 'Afficher ou masquer la navigation' : 'Show or hide navigation');
-
-    const setMenuCollapsed = (collapsed) => {
-      sidebar.classList.toggle('mobile-collapsed', collapsed);
-      menuButton.setAttribute('aria-expanded', String(!collapsed));
-    };
-    menuButton.addEventListener('click', () => {
-      setMenuCollapsed(!sidebar.classList.contains('mobile-collapsed'));
-    });
-
-    sidebar.insertBefore(menuButton, navContainer);
-    setMenuCollapsed(phoneLayout.matches);
-    phoneLayout.addEventListener('change', (event) => setMenuCollapsed(event.matches));
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && phoneLayout.matches && !sidebar.classList.contains('mobile-collapsed')) {
-        setMenuCollapsed(true);
-        menuButton.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (phoneLayout.matches && !sidebar.contains(event.target)) setMenuCollapsed(true);
-    });
-    navContainer.addEventListener('click', (event) => {
-      if (phoneLayout.matches && event.target.closest('a')) setMenuCollapsed(true);
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 1024) {
-        sidebar.classList.remove('mobile-collapsed');
-        menuButton.setAttribute('aria-expanded', 'true');
-      }
-    });
-  }
+  initSiteMenu(language);
 
   // 2. OBSERVATEUR D'INTERSECTION (ANIMATIONS)
   // Déclenche l'animation 'active' quand un élément .reveal entre dans l'écran
@@ -317,9 +256,55 @@ function initScrollNavigator() {
   updateThumb();
 }
 
+function initSiteMenu(language) {
+  const header = document.querySelector('.site-header-inner');
+  const navigation = header?.querySelector('.site-navigation');
+  if (!navigation) return;
+
+  const compactLayout = window.matchMedia('(max-width: 959px)');
+  const menuButton = document.createElement('button');
+  const closeLabel = language === 'fr' ? 'Fermer' : 'Close';
+  menuButton.type = 'button';
+  menuButton.className = 'site-menu-toggle';
+  menuButton.setAttribute('aria-controls', navigation.id);
+
+  function setExpanded(expanded) {
+    header.classList.toggle('menu-collapsed', !expanded);
+    menuButton.setAttribute('aria-expanded', String(expanded));
+    menuButton.textContent = compactLayout.matches && expanded ? closeLabel : 'Menu';
+  }
+
+  setExpanded(!compactLayout.matches);
+  header.insertBefore(menuButton, navigation);
+
+  menuButton.addEventListener('click', () => {
+    setExpanded(header.classList.contains('menu-collapsed'));
+  });
+
+  compactLayout.addEventListener('change', ({ matches }) => {
+    if (matches && navigation.contains(document.activeElement)) menuButton.focus();
+    setExpanded(!matches);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && compactLayout.matches && !header.classList.contains('menu-collapsed')) {
+      setExpanded(false);
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (compactLayout.matches && !header.contains(event.target)) setExpanded(false);
+  });
+
+  navigation.addEventListener('click', (event) => {
+    if (compactLayout.matches && event.target.closest('a')) setExpanded(false);
+  });
+}
+
 function initLanguageControls(language) {
-  const sidebar = document.querySelector('.sidebar');
-  if (!sidebar || sidebar.querySelector('.language-switcher')) return;
+  const header = document.querySelector('.site-header-inner');
+  if (!header) return;
 
   const labels = language === 'fr'
     ? {
@@ -337,6 +322,7 @@ function initLanguageControls(language) {
 
   const switcher = document.createElement('div');
   switcher.className = 'language-switcher';
+  switcher.setAttribute('role', 'group');
   switcher.setAttribute('aria-label', labels.switcher);
 
   ['en', 'fr'].forEach((targetLanguage) => {
@@ -352,7 +338,7 @@ function initLanguageControls(language) {
     switcher.appendChild(link);
   });
 
-  sidebar.appendChild(switcher);
+  header.appendChild(switcher);
 
   if (!storedPortfolioLanguage) {
     showLanguageDialog(labels);

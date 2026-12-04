@@ -81,58 +81,28 @@
       display: block;
     }
   </style>
-<link href="../../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../../assets/css/personalization.css" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/analytics.css?v=1"/>
+<link href="../../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../../assets/css/personalization.css?v=28" rel="stylesheet"/><link rel="stylesheet" href="../../assets/css/analytics.css?v=1"/>
 <script defer src="../../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../../assets/js/analytics.js?v=1"></script>
+<link rel="stylesheet" href="../../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage">
-<!-- App layout: fixed sidebar + main content -->
+<script src="../../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="../index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">ÉLÈVE-INGÉNIEUR<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item" href="../index.html">
-<i class="fas fa-home"></i> Accueil
-        </a>
-<a class="nav-item active" href="../projects.html">
-<i class="fas fa-code-branch"></i> Projets
-        </a>
-<a class="nav-item" href="../resume.html">
-<i class="fas fa-file-alt"></i> CV
-        </a>
-<a class="nav-item" href="../academics.html">
-<i class="fas fa-graduation-cap"></i> Formation
-        </a>
-<a class="nav-item" href="../experience.html">
-<i class="fas fa-briefcase"></i> Expérience
-        </a>
-<a class="nav-item" href="../beyond.html">
-<i class="fas fa-compass"></i> Au-delà de l’ingénierie
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Profil LinkedIn de Mathis Benchikh" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-             style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-             onmouseover="this.style.color='#111827'"
-             onmouseout="this.style.color='#7a8595'">
-            <i class="fab fa-github"></i>
-          </a> -->
-<a aria-label="Écrire à Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="../index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../projects.html" aria-current="location">Projets</a>
+      <a href="../resume.html">CV</a>
+      <a href="../experience.html">Expérience</a>
+      <a href="../academics.html">Formation</a>
+      <a href="../beyond.html">Au-delà de l’ingénierie</a>
+    </nav>
+  </div>
+</header>
 <main class="main-content">
 <!-- Back to projects grid -->
 <div class="slide-up delay-1" style="margin-bottom: 20px;">
@@ -195,8 +165,15 @@
 </div>
 </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+  </div>
+</footer>
 </div>
-<script src="../../assets/js/script.js?v=12"></script>
+<script src="../../assets/js/script.js?v=13"></script>
 </body>
 </html>
 

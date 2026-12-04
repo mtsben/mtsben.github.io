@@ -80,74 +80,46 @@
     }
 
   </style>
-<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=27" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=33" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../assets/js/analytics.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage">
+<script src="../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">GRADUATE ENGINEERING STUDENT<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item" href="index.html">
-<i class="fas fa-home"></i> Dashboard
-        </a>
-<a class="nav-item active" href="projects.html">
-<i class="fas fa-code-branch"></i> Projects
-        </a>
-<a class="nav-item" href="resume.html">
-<i class="fas fa-file-alt"></i> Resume
-        </a>
-<a class="nav-item" href="academics.html">
-<i class="fas fa-graduation-cap"></i> Academics
-        </a>
-<a class="nav-item" href="experience.html">
-<i class="fas fa-briefcase"></i> Experience
-        </a>
-<a class="nav-item" href="beyond.html">
-<i class="fas fa-compass"></i> Beyond Engineering
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Mathis Benchikh's LinkedIn profile" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-             style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-             onmouseover="this.style.color='#111827'"
-             onmouseout="this.style.color='#7a8595'">
-            <i class="fab fa-github"></i>
-          </a> -->
-<a aria-label="Email Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="experience.html">Experience</a>
+      <a href="academics.html">Academics</a>
+      <a href="beyond.html">Beyond Engineering</a>
+    </nav>
+  </div>
+</header>
 <main class="main-content">
-<header class="page-header slide-up delay-1">
+<header class="aviation-heading page-header slide-up delay-1">
+<img class="aviation-heading-image" src="../assets/images/personal/x59-banner.webp" width="960" height="384" alt="" decoding="async"/>
 <div>
 <h1 class="page-title">Project Matrix</h1>
 <p style="color: #94a3b8; margin-top: 5px; font-size: 1rem; max-width: 650px;">A selection of collaborative engineering projects combining mechanical design, simulation, control and digital tools.</p>
 </div>
 </header>
 <!-- Featured Project: Trajectory Optimisation for Autonomous Drones -->
-<section class="slide-up delay-2" style="margin-bottom: 50px;">
+<section class="featured-project-section slide-up delay-2">
 <article class="glass-panel project-featured" id="trajectory-optimization">
 <img alt="Autonomous rover beside the computer controlling the experimental system" class="project-featured-image system-chain-featured-image" src="../paco-showcase/assets/images/system_chain_v01.jpg"/>
 <div class="project-featured-overlay"></div>
 <div class="project-featured-content">
 <span class="page-subtitle project-featured-eyebrow">// INTERNATIONAL RESEARCH · SINGAPORE</span>
 <h2><span class="desktop-only">Trajectory Optimisation for Autonomous Drones</span><span class="mobile-only">Autonomous drone trajectories</span></h2>
-<p class="mobile-only mobile-summary"><strong>CNRS@CREATE, Singapore.</strong> Trajectory optimisation and collision avoidance for autonomous drones, validated on rovers. <strong>Co-author of a research paper under review.</strong></p>
-<p class="desktop-only">Three-month research internship at <strong>CNRS@CREATE in Singapore</strong> (June–August 2026), in collaboration with PIMM Laboratory in Paris, within a high-level international research environment. Collaborative development of <strong>trajectory optimisation and collision-avoidance methods</strong>, with applications to <strong>autonomous drone</strong> guidance. The perception–guidance–control pipeline was experimentally validated on rovers by comparing simulations with physical tests.</p>
+<p class="mobile-only mobile-summary"><strong>CNRS@CREATE, Singapore.</strong> As part of DesCartes, we studied how a drone could navigate around fixed obstacles and adjust its route when another vehicle crosses its path. We tested the method on ground rovers. <strong>Co-author of a research paper under review.</strong></p>
+<p class="desktop-only">During my research internship at <strong>CNRS@CREATE in Singapore</strong> (June–August 2026), I continued a project that began at the PIMM laboratory at Arts et Métiers as part of <strong>DesCartes</strong>, a smart-city research programme. A drone inspecting urban infrastructure or making a delivery needs to navigate around fixed obstacles and respond if another vehicle crosses its path. Our team developed a method that plans the route and adjusts it in real time to avoid collisions. We tested the perception, guidance and control pipeline on ground rovers, comparing their measured trajectories with our simulations.</p>
 <p class="desktop-only">I contributed to <strong>writing a research paper as a co-author</strong>, presenting the methods developed and their experimental validation. The paper has been submitted to the <em>Journal of Control, Automation and Electrical Systems</em> and is <strong>currently under review</strong>.</p><h3 class="research-tools-heading">// TOOLS AND COMPONENTS</h3>
 <div class="tech-stack-row project-featured-tags">
 <span class="tech-badge">Python</span>
@@ -166,43 +138,25 @@
 </div>
 </article>
 </section>
-<section aria-labelledby="amspace-title" class="amspace-project-section" id="amspace">
-<a aria-label="Explore the mini-rocket project on the AMSPACE website (opens in a new tab)" class="beyond-feature featured-card-link research-experience-link amspace-feature-link slide-up delay-2" href="https://amspace.fr/mini-fusee" rel="noopener noreferrer" target="_blank">
-<div class="amspace-hero">
-<img alt="Earth seen from space, the background image of the AMSPACE homepage" class="amspace-hero-background" height="1278" src="../assets/images/beyond/amspace-earth-background.webp" width="1920"/>
-<img alt="CNES logo" class="amspace-cnes-logo" height="1024" src="../assets/images/logos/cnes-white.png" width="942"/>
-</div>
-<div class="beyond-copy">
-<div class="beyond-eyebrow">
-<span class="beyond-kicker"><i aria-hidden="true" class="fas fa-rocket"></i> AMSPACE</span>
-<span class="beyond-date">C’Space · CNES &amp; Planète Sciences</span>
-</div>
-<h2 id="amspace-title"><span class="desktop-only">Participation in the CNES C’Space Rocket Competition</span><span class="mobile-only">C’Space mini-rocket · CNES competition</span></h2>
-<p class="mobile-only mobile-summary"><strong>Theory and Integration Lead</strong>: onboard experiments, CFD and technical checks for the <strong>CNES and Planète Sciences</strong> competition.</p>
-<p class="amspace-context desktop-only"><strong>C’Space</strong> is a national student space-project event organised by <strong>CNES and Planète Sciences</strong>. The challenge is to design, build and test a rocket that carries scientific experiments and returns under parachute, while meeting safety and technical qualification requirements. With AMSPACE, the Arts et Métiers student astronautics association, we developed a carbon-fibre mini-rocket to take part.</p>
-<p class="amspace-role desktop-only"><strong>Head of Theory and Integration</strong></p>
-<p class="desktop-only">I coordinated theory and integration work with the other divisions, connecting simulations, onboard experiments and the vehicle’s technical requirements. My goal was to ensure that these elements worked coherently together before the rocket was presented at the competition.</p>
-<dl class="amspace-contributions desktop-only">
-<div>
-<dt>Onboard Experiments</dt>
-<dd>Designed and implemented experiments with the instrumentation team to study <strong>in-flight pressure, velocity and loads</strong>, with the aim of comparing models against future measurements.</dd>
-</div>
-<div>
-<dt>Aerodynamic Simulation</dt>
-<dd>Carried out <strong>CFD simulations</strong> as a team to analyse flow around the rocket and pressure distribution, supporting aerodynamic design decisions.</dd>
-</div>
-<div>
-<dt>Integration and Qualification</dt>
-<dd>Coordinated the integration of experiments and subsystems, performed <strong>technical checks</strong> and prepared the qualification evidence required before presenting the project at C’Space.</dd>
-</div>
-</dl>
-<div aria-label="Skills demonstrated" class="beyond-tags desktop-only"><span>CFD</span><span>Experimentation</span><span>Systems Integration</span><span>Technical Qualification</span><span>Team Coordination</span></div>
-<div class="research-experience-footer amspace-footer">
-<span class="research-experience-cta">Explore the project on AMSPACE <i aria-hidden="true" class="fas fa-arrow-right"></i></span>
-<img alt="AMSPACE logo" class="institution-logo amspace-logo" height="500" loading="lazy" src="../assets/images/logos/amspace.png" width="500"/>
-</div>
-</div>
-</a>
+<section class="featured-project-section slide-up delay-2" id="amspace" aria-labelledby="amspace-title">
+  <article class="glass-panel project-featured">
+    <img class="project-featured-image amspace-project-image" src="../assets/images/beyond/amspace-earth-background.webp" width="1920" height="1278" alt="" loading="lazy" decoding="async"/>
+    <div class="project-featured-overlay"></div>
+    <div class="project-featured-content">
+      <span class="page-subtitle project-featured-eyebrow">STUDENT PROJECT · AMSPACE</span>
+      <h2 id="amspace-title"><span class="desktop-only">Experimental mini-rocket for C’Space</span><span class="mobile-only">C’Space mini-rocket</span></h2>
+      <p class="mobile-only mobile-summary">With AMSPACE at Arts et Métiers, we prepared a mini-rocket for C’Space to collect flight data and recover it by parachute. I coordinated simulation and experiment integration ahead of technical qualification.</p>
+      <p class="desktop-only">With <strong>AMSPACE</strong>, the Arts et Métiers student astronautics association, we developed a carbon-fibre mini-rocket for <strong>C’Space</strong>, the national student launch campaign where CNES and Planète Sciences support teams through to launch. The rocket was designed to measure pressure, velocity and loads in flight and to be recovered by parachute. The flight data would help us check our aerodynamic and structural models.</p>
+      <p class="desktop-only">I led the <strong>Theory and Integration team</strong>. I used CFD with the team to study airflow around the rocket and inform design decisions. I worked with the instrumentation team to integrate the onboard experiments and contributed to the technical checks and qualification documentation.</p>
+      <div class="research-hero-footer">
+        <a class="action-link project-featured-link" href="https://amspace.fr/mini-fusee" rel="noopener noreferrer" target="_blank" aria-label="Explore the mini-rocket project on the AMSPACE website (opens in a new tab)">Explore the project</a>
+        <div class="research-affiliation project-featured-logos">
+          <img src="../assets/images/logos/amspace.png" width="500" height="500" alt="AMSPACE" loading="lazy" decoding="async"/>
+          <img src="../assets/images/logos/cnes-color.png" width="200" height="200" alt="CNES" loading="lazy" decoding="async"/>
+        </div>
+      </div>
+    </div>
+  </article>
 </section>
 <div class="projects-grid slide-up delay-3">
 <!-- Project: Rim-Driven Hydraulic Turbine -->
@@ -489,8 +443,16 @@
 </article>
 </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+    <a href="https://www.nasa.gov/armstrong/capabilities-facilities/aircraft-at-armstrong/">Photo · NASA / Jim Ross</a>
+  </div>
+</footer>
 </div>
-<script src="../assets/js/script.js?v=12"></script>
+<script src="../assets/js/script.js?v=13"></script>
 </body>
 </html>
 

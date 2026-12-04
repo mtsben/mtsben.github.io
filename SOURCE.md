@@ -23,3 +23,9 @@ La photographie est utilisée sous la [licence Unsplash](https://unsplash.com/li
 Fichier local : `assets/images/personal/singapore-marina-bay.jpg`, téléchargé
 le 8 octobre 2026 en 1600 × 955 pixels. Le cadrage et l’assombrissement sont
 réalisés à l’affichage pour préserver la lisibilité du texte.
+
+## Lecteur de CV
+
+Le lecteur utilise [PDF.js 6.5.438](https://github.com/mozilla/pdf.js/releases/tag/v6.5.438).
+Les fichiers de distribution et leur licence Apache 2.0 sont inclus dans
+`assets/vendor/pdfjs/`.

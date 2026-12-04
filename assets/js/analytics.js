@@ -214,7 +214,8 @@
           window.gtag("event", "contact_click", { contact_method: "email", site_language: language() });
         } else if (url.origin === window.location.origin && /\.pdf$/i.test(url.pathname)) {
           const isCV = url.pathname.includes("/documents/resume/");
-          window.gtag("event", isCV ? "cv_download" : "report_download", {
+          const eventName = isCV ? (link.id === "resume-open" ? "cv_open" : "cv_download") : "report_download";
+          window.gtag("event", eventName, {
             document_name: decodeURIComponent(url.pathname.split("/").pop()),
             document_language: /-fr\.pdf$/i.test(url.pathname) ? "fr"
               : /-en\.pdf$/i.test(url.pathname) ? "en" : "unspecified",

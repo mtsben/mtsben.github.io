@@ -15,85 +15,70 @@
 <link href="../assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="../assets/icons/site.webmanifest" rel="manifest"/>
 <meta content="#0f1115" name="theme-color"/>
-<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=27" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=33" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
-<script defer src="../assets/js/analytics.js?v=1"></script>
+<script defer src="../assets/js/analytics.js?v=2"></script>
+<link rel="stylesheet" href="../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../assets/css/resume.css"/>
+<link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage resume-page">
+<script src="../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<!-- ===================== SIDEBAR ===================== -->
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">ÉLÈVE-INGÉNIEUR<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item" href="index.html">
-<i class="fas fa-home"></i> Accueil
-        </a>
-<a class="nav-item" href="projects.html">
-<i class="fas fa-code-branch"></i> Projets
-        </a>
-<a class="nav-item active" href="resume.html">
-<i class="fas fa-file-alt"></i> CV
-        </a>
-<a class="nav-item" href="academics.html">
-<i class="fas fa-graduation-cap"></i> Formation
-        </a>
-<a class="nav-item" href="experience.html">
-<i class="fas fa-briefcase"></i> Expérience
-        </a>
-<a class="nav-item" href="beyond.html">
-<i class="fas fa-compass"></i> Au-delà de l’ingénierie
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Profil LinkedIn de Mathis Benchikh" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-       style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-       onmouseover="this.style.color='#111827'"
-       onmouseout="this.style.color='#7a8595'">
-      <i class="fab fa-github"></i>
-    </a> -->
-<a aria-label="Écrire à Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
-<main class="main-content">
-<header class="page-header slide-up delay-1">
-<div>
-<p class="page-subtitle">// CV_DATABASE</p>
-<h1 class="page-title">Curriculum vitæ</h1>
-</div>
-<div class="resume-actions">
-<div aria-label="Langue du CV" class="resume-language-options" role="group">
-<button aria-pressed="false" class="resume-version-button" data-pdf="../assets/documents/resume/cv-mathis-benchikh-en.pdf?v=20261129-1" data-resume-language="en" type="button">Version anglaise</button>
-<button aria-pressed="true" class="resume-version-button" data-pdf="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" data-resume-language="fr" type="button">Version française</button>
-</div>
-<a class="resume-download" download="Mathis_Benchikh_CV_FR.pdf" href="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" id="resume-download">
-<i aria-hidden="true" class="fas fa-download"></i><span id="resume-download-label">Télécharger le PDF (FR)</span>
-</a>
-</div>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="projects.html">Projets</a>
+      <a href="resume.html" aria-current="page">CV</a>
+      <a href="experience.html">Expérience</a>
+      <a href="academics.html">Formation</a>
+      <a href="beyond.html">Au-delà de l’ingénierie</a>
+    </nav>
+  </div>
 </header>
-<div class="content-grid">
-<div class="col-12 slide-up delay-2">
-<div class="pdf-container-new" style="height: 85vh; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; background-color: #1e293b;">
-<iframe id="resume-viewer" src="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" style="width: 100%; height: 100%; border: none;" title="CV de Mathis Benchikh — version française"></iframe>
-</div>
-</div>
-</div>
+<main class="main-content resume-main">
+  <header class="resume-heading">
+    <div class="aviation-heading">
+      <img class="aviation-heading-image" src="../assets/images/personal/gulfstream-banner.webp" width="960" height="384" alt="" decoding="async"/>
+      <h1 class="page-title">Curriculum vitæ</h1>
+    </div>
+    <div class="resume-actions">
+      <div class="resume-language-options" role="group" aria-label="Langue du CV" hidden>
+        <button class="resume-version-button" type="button" data-resume-language="fr" data-pdf="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" aria-pressed="true">Français</button>
+        <button class="resume-version-button" type="button" data-resume-language="en" data-pdf="../assets/documents/resume/cv-mathis-benchikh-en.pdf?v=20261129-1" aria-pressed="false">Anglais</button>
+      </div>
+      <a class="resume-open" id="resume-open" href="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" target="_blank" rel="noopener">Ouvrir le PDF ↗</a>
+      <a class="resume-download" id="resume-download" href="../assets/documents/resume/cv-mathis-benchikh-fr.pdf?v=20261129-1" download="Mathis_Benchikh_CV_FR.pdf">
+        <span id="resume-download-label">Télécharger le PDF (FR)</span>
+      </a>
+    </div>
+  </header>
+  <div class="resume-toolbar" role="group" aria-label="Zoom du CV" hidden>
+    <div class="resume-zoom">
+      <button type="button" data-resume-zoom="out" aria-label="Réduire le zoom">−</button>
+      <output class="resume-zoom-level" aria-live="polite">100 %</output>
+      <button type="button" data-resume-zoom="in" aria-label="Agrandir le CV">+</button>
+    </div>
+    <button type="button" data-resume-zoom="fit">Ajuster à la largeur</button>
+  </div>
+  <p class="resume-status" role="status">Les liens ci-dessus permettent de lire ou de télécharger le CV.</p>
+  <div class="resume-viewport" role="region" aria-label="Aperçu du CV" tabindex="0" hidden>
+    <div class="resume-pages"></div>
+  </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+    <a href="https://www.nasa.gov/armstrong/capabilities-facilities/aircraft-at-armstrong/">Photo · NASA / Genaro Vavuris</a>
+  </div>
+</footer>
 </div>
-<script src="../assets/js/script.js?v=12"></script>
-<script src="../assets/js/resume.js?v=1"></script>
+<script src="../assets/js/script.js?v=13"></script>
+<script src="../assets/js/resume.js?v=2"></script>
 </body>
 </html>
 

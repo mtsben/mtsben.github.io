@@ -106,126 +106,115 @@
   height: 96px;
 }
 .education-panel img.institution-logo { background: transparent; }
-.dashboard-portrait-frame { overflow: hidden; }
-.dashboard-portrait-image {
-  aspect-ratio: 720 / 920;
-  object-position: 45% 70%;
-  transform: scale(1.25);
-  transform-origin: 45% 75%;
+.homepage .dashboard-main {
+  padding-top: clamp(1.5rem, 3.6vw, 3.5rem);
+}
+
+.aviation-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(4.75rem, 7.5vw, 7rem);
+}
+
+.homepage .dashboard-heading {
+  min-height: clamp(5.25rem, 7.5vw, 7rem);
+  margin-bottom: 2rem;
+  padding-bottom: 0.3rem;
+}
+
+.aviation-heading-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(44%, 35rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: right 50%;
+  opacity: 0.7;
+  filter: saturate(0.24) contrast(0.9);
+  mask-image: linear-gradient(to right, transparent 1%, black 62% 96%, transparent),
+    linear-gradient(to bottom, transparent, black 24%, black 84%, transparent);
+  mask-composite: intersect;
+}
+
+.dashboard-heading .aviation-heading-image {
+  width: min(40%, 33rem);
+}
+
+.portfolio-heading .aviation-heading-image {
+  height: calc(100% - 0.75rem);
+}
+
+.homepage .dashboard-intro .action-link {
+  color: var(--site-nav-accent);
+}
+
+.dashboard-card-label {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: #dcebf5;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-overview { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .dashboard-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 32%, 32rem);
+    gap: clamp(1.1rem, 2.1vw, 1.875rem);
+  }
+
+  .dashboard-portrait {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .dashboard-portrait-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 47% 72%;
+    transform: scale(1.2);
+    transform-origin: 47% 68%;
+  }
 }
 .academic-math-illustration {
   display: block;
   padding: 8px;
   background: #fff;
 }
-.resume-page .page-header { flex-direction: column; align-items: flex-start; gap: 20px; }
-.resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.resume-language-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.resume-version-button,
-.resume-download {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: #fff;
-  color: #334155;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
-  cursor: pointer;
-}
-.resume-version-button:hover { border-color: #334155; background: #f1f5f9; }
-.resume-version-button[aria-pressed="true"] { border-color: #0f172a; background: #0f172a; color: #fff; }
-.resume-download { color: #0f172a; border-color: #64748b; }
-.resume-download:hover { background: #f1f5f9; }
-.resume-version-button:focus-visible,
-.resume-download:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
-@media (max-width: 620px) {
-  .resume-page .page-header { flex-wrap: wrap; gap: 16px; }
-  .resume-page .page-header > div { min-width: 0; }
-  .resume-page .page-header a { max-width: 100%; white-space: normal; }
-  .resume-actions { width: 100%; align-items: flex-start; }
+.featured-project-section {
+  margin-bottom: 50px;
 }
 
-.amspace-feature-link { display: block; color: inherit; text-decoration: none; }
-.amspace-hero { position: relative; overflow: hidden; background: #eef1f4; }
-.amspace-hero-background {
-  display: block;
-  width: 100%;
-  height: clamp(260px, 29vw, 410px);
-  object-fit: cover;
-  object-position: center 45%;
-}
-.amspace-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.2) 45%, transparent 75%);
-  pointer-events: none;
-}
-.amspace-cnes-logo {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: clamp(24px, 5vw, 56px);
-  transform: translateY(-50%);
-  width: clamp(140px, 17vw, 240px);
-  height: auto;
-  max-height: 70%;
-  object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.2));
-}
-.amspace-feature-link .amspace-role {
-  margin: 16px 0;
-  padding: 12px 16px;
-  border-left: 3px solid #334155;
-  border-radius: 0 8px 8px 0;
-  background: #f4f6f8;
-  font-size: 1.12rem;
-}
-.amspace-contributions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 26px 0 0;
-}
-.amspace-contributions > div {
-  min-width: 0;
-  padding: 20px;
-  border: 1px solid #e0e4e9;
-  border-radius: 10px;
-  background: #fafbfc;
-}
-.amspace-contributions dt {
-  color: #111827;
-  font-family: 'Manrope', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.45;
-}
-.amspace-contributions dd {
-  margin: 14px 0 0;
-  color: #596170;
-  font-size: 0.93rem;
-  line-height: 1.7;
-}
-.amspace-footer .amspace-logo { width: 96px; height: 96px; margin-left: auto; }
-@media (max-width: 1100px) {
-  .amspace-contributions { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .amspace-hero-background { height: 230px; object-position: center 45%; }
-  .amspace-contributions > div { padding: 18px; }
+#amspace {
+  scroll-margin-top: 30px;
 }
 
-/* One detailed AMSPACE project, with a shorter entry in Experience. */
-.amspace-project-section { margin-bottom: 50px; scroll-margin-top: 30px; }
+.amspace-project-image {
+  object-position: right top;
+}
+
+.research-affiliation.project-featured-logos {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.research-affiliation.project-featured-logos img {
+  width: 54px;
+  height: 46px;
+  padding: 4px;
+}
+
 .amspace-experience-card { scroll-margin-top: 30px; }
 .amspace-experience-card .research-experience-cta { text-decoration: none; }
 .amspace-experience-card .research-experience-cta:hover { text-decoration: underline; }
@@ -304,98 +293,22 @@
 .mobile-only { display: none; }
 
 @media (max-width: 767px) {
-  html { scroll-padding-top: 82px; }
   .desktop-only { display: none !important; }
   span.mobile-only { display: inline; }
   p.mobile-only { display: block; }
 
-  /* A small persistent header, with an expandable navigation panel. */
-  .homepage .sidebar {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 0;
-    z-index: 500;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 0 10px;
-    width: 100%;
-    height: auto;
-    padding: calc(9px + env(safe-area-inset-top, 0px)) 16px 9px;
-    background: #fbfcfd;
-    border-bottom: 1px solid #d9dee5;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-    animation: none;
-    transform: none;
-    opacity: 1;
-  }
-  .sidebar .profile-section { grid-column: 1; grid-row: 1; margin: 0; padding: 0; }
-  .sidebar .profile-section > a { display: inline-flex; align-items: center; min-height: 44px; }
-  .sidebar .logo-text { margin: 0; font-size: 1.5rem; }
-  .sidebar .role-text { display: none; }
-  .sidebar .mobile-menu-toggle {
-    grid-column: 2;
-    grid-row: 1;
-    min-height: 44px;
-    padding: 9px 11px;
-    gap: 8px;
-    border-color: #d1d9e2;
-    background: #fff;
-    color: #273344;
-    font: 600 0.82rem 'Inter', sans-serif;
-    letter-spacing: 0;
-  }
-  .mobile-menu-toggle i { display: none; }
-  .mobile-menu-toggle::before {
-    content: '';
-    width: 16px;
-    height: 12px;
-    background: linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
-      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
-  }
-  .sidebar .language-switcher {
-    position: static;
-    grid-column: 3;
-    grid-row: 1;
-    margin: 0;
-    box-shadow: none;
-  }
-  .sidebar .language-option { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 33px; padding: 7px; }
-  .sidebar .nav-links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    gap: 7px;
-    margin: 0;
-    padding-top: 10px;
-    max-height: calc(100svh - 80px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .sidebar:not(.mobile-collapsed) .nav-links { display: grid !important; }
-  .sidebar.mobile-collapsed .nav-links { display: none !important; }
-  .homepage .sidebar .nav-item {
-    justify-content: flex-start;
-    min-width: 0;
-    min-height: 44px;
-    padding: 10px;
-    font-size: 0.8rem;
-    line-height: 1.35;
-  }
-  .sidebar .nav-item i { flex-shrink: 0; width: 16px; margin-right: 7px; font-size: 0.85rem; }
-  .mobile-menu-toggle:focus-visible,
-  .language-option:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-  .main-content [id] { scroll-margin-top: 82px; }
   .homepage .main-content { padding: 20px 16px 32px; }
   .homepage .page-header { margin-bottom: 20px !important; gap: 12px; }
   .homepage .page-title { font-size: clamp(1.5rem, 6.5vw, 1.85rem); line-height: 1.2; }
+  .homepage .dashboard-heading { min-height: 3.75rem; }
+  .aviation-heading { min-height: 3.75rem; }
+  .aviation-heading .aviation-heading-image { width: 46%; opacity: 0.55; }
+  .page-header.aviation-heading:not(.dashboard-heading) .aviation-heading-image { height: min(100%, 4.5rem); }
 
   /* The portrait joins the introduction instead of filling a separate screen. */
   .homepage .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .homepage .content-grid > * { min-width: 0; margin: 0; }
-  .homepage .dashboard-intro { grid-column: 1 / -1; grid-row: 1; padding: 18px; }
+  .homepage .dashboard-intro { padding: 18px; }
   .homepage .dashboard-intro-heading { display: contents; }
   .homepage .dashboard-intro-heading h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 7.2vw, 2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
   .dashboard-intro-avatar { display: block; float: right; width: 100px; height: 116px; margin: 0 0 12px 16px; overflow: hidden; border-radius: 12px; background: #ede5d8; }
@@ -403,7 +316,7 @@
   .homepage .dashboard-intro .mobile-summary { margin: 0; font-size: 0.91rem; line-height: 1.6; }
   .dashboard-intro > div:not(.dashboard-intro-heading) { margin-top: 14px !important; }
   .dashboard-intro .action-link { font-size: 0.88rem; }
-  .homepage .content-grid > .dashboard-portrait { display: none; }
+  .dashboard-portrait { display: none; }
 
   .homepage .content-grid > .dashboard-secondary,
   .homepage .content-grid > .dashboard-latest-projects { grid-column: 1 / -1; }
@@ -419,7 +332,7 @@
     font-size: 0.82rem !important;
     line-height: 1.45 !important;
   }
-  .homepage .dashboard-secondary .featured-card-link span[style*="background-color"] { padding: 4px 8px !important; margin-bottom: 2px !important; font-size: 0.6rem !important; }
+  .dashboard-card-label { margin-bottom: 0.2rem; font-size: 0.63rem; }
   .homepage .dashboard-secondary .action-link { font-size: 0.8rem; }
   .dashboard-latest-projects-title { margin: 8px 0 14px; font-size: 1.2rem; }
   .dashboard-featured-row { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 0; }
@@ -435,33 +348,17 @@
   .dashboard-cnes-logo { top: 12px; right: 18px; width: 48px; }
   .dashboard-amspace-logo { width: 30px; height: 30px; }
 
-  /* Projects: preserve the desktop case-study introductions; show the essentials on phones. */
-  #trajectory-optimization { min-height: 0; }
-  #trajectory-optimization .project-featured-content { padding: 54px 18px 18px; }
-  #trajectory-optimization h2 { margin: 10px 0; font-size: 1.45rem; line-height: 1.2; }
-  #trajectory-optimization .project-featured-eyebrow { display: block; font-size: 0.62rem; line-height: 1.5; }
-  #trajectory-optimization .mobile-summary { margin: 0; font-size: 0.9rem; line-height: 1.6; }
-  #trajectory-optimization .research-tools-heading,
-  #trajectory-optimization .project-featured-tags { display: none; }
-  #trajectory-optimization .research-hero-footer { margin-top: 16px; gap: 10px; align-items: center; }
-  #trajectory-optimization .project-featured-link { font-size: 0.82rem; }
-  #trajectory-optimization .research-affiliation > span { display: none; }
-  #trajectory-optimization .research-affiliation img { width: 72px; height: 30px; }
-  .main-content > section:has(> #trajectory-optimization) { margin-bottom: 18px !important; }
-  .amspace-project-section { margin-bottom: 24px; }
-  .amspace-project-section .amspace-feature-link { position: relative; overflow: hidden; isolation: isolate; background: #152232; }
-  .amspace-project-section .amspace-hero { position: absolute; inset: 0; z-index: -1; }
-  .amspace-project-section .amspace-hero-background { width: 100%; height: 100%; object-fit: cover; }
-  .amspace-project-section .amspace-hero::after { background: linear-gradient(0deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.8) 60%, rgba(15, 23, 42, 0.28)); }
-  .amspace-project-section .amspace-cnes-logo { top: 12px; right: 18px; left: auto; transform: none; width: 48px; max-height: 60px; }
-  .amspace-project-section .beyond-copy { padding: 54px 18px 18px; }
-  .amspace-project-section .beyond-eyebrow { margin: 0 0 10px; }
-  .amspace-project-section .beyond-date { display: none; }
-  .amspace-project-section .beyond-kicker { padding: 4px 7px; font-size: 0.62rem; }
-  .amspace-project-section h2 { margin: 0 0 12px; color: #fff !important; font-size: 1.45rem; line-height: 1.2; }
-  .amspace-project-section .mobile-summary { margin: 0; color: #e2e8f0 !important; font-size: 0.9rem; line-height: 1.6; }
-  .amspace-project-section .mobile-summary strong { color: inherit; }
-  .amspace-project-section .research-experience-footer { margin-top: 16px; gap: 10px; }
-  .amspace-project-section .research-experience-cta { gap: 8px; margin: 0; color: #fff; font-size: 0.82rem; }
-  .amspace-project-section .institution-logo.amspace-logo { width: 32px; height: 32px; }
+  .featured-project-section { margin-bottom: 18px; }
+  .featured-project-section .project-featured { min-height: 0; }
+  .featured-project-section .project-featured-content { padding: 54px 18px 18px; }
+  .featured-project-section h2 { margin: 10px 0; font-size: 1.45rem; line-height: 1.2; }
+  .featured-project-section .project-featured-eyebrow { display: block; font-size: 0.62rem; line-height: 1.5; }
+  .featured-project-section .mobile-summary { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+  .featured-project-section .research-tools-heading,
+  .featured-project-section .project-featured-tags { display: none; }
+  .featured-project-section .research-hero-footer { margin-top: 16px; gap: 10px; align-items: center; }
+  .featured-project-section .project-featured-link { font-size: 0.82rem; }
+  .featured-project-section .research-affiliation > span { display: none; }
+  .featured-project-section .research-affiliation img { width: 72px; height: 30px; }
+  .featured-project-section .project-featured-logos img { width: 42px; height: 34px; }
 }

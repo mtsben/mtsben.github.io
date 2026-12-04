@@ -77,74 +77,46 @@
     }
 
   </style>
-<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=27" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=33" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../assets/js/analytics.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage">
+<script src="../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">ÉLÈVE-INGÉNIEUR<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item" href="index.html">
-<i class="fas fa-home"></i> Accueil
-        </a>
-<a class="nav-item active" href="projects.html">
-<i class="fas fa-code-branch"></i> Projets
-        </a>
-<a class="nav-item" href="resume.html">
-<i class="fas fa-file-alt"></i> CV
-        </a>
-<a class="nav-item" href="academics.html">
-<i class="fas fa-graduation-cap"></i> Formation
-        </a>
-<a class="nav-item" href="experience.html">
-<i class="fas fa-briefcase"></i> Expérience
-        </a>
-<a class="nav-item" href="beyond.html">
-<i class="fas fa-compass"></i> Au-delà de l’ingénierie
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Profil LinkedIn de Mathis Benchikh" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-             style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-             onmouseover="this.style.color='#111827'"
-             onmouseout="this.style.color='#7a8595'">
-            <i class="fab fa-github"></i>
-          </a> -->
-<a aria-label="Écrire à Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="projects.html" aria-current="page">Projets</a>
+      <a href="resume.html">CV</a>
+      <a href="experience.html">Expérience</a>
+      <a href="academics.html">Formation</a>
+      <a href="beyond.html">Au-delà de l’ingénierie</a>
+    </nav>
+  </div>
+</header>
 <main class="main-content">
-<header class="page-header slide-up delay-1">
+<header class="aviation-heading page-header slide-up delay-1">
+<img class="aviation-heading-image" src="../assets/images/personal/x59-banner.webp" width="960" height="384" alt="" decoding="async"/>
 <div>
 <h1 class="page-title">Projets d’ingénierie</h1>
 <p style="color: #94a3b8; margin-top: 5px; font-size: 1rem; max-width: 650px;">Une sélection de projets d’ingénierie réalisés en équipe, associant conception mécanique, simulation, commande et outils numériques.</p>
 </div>
 </header>
 <!-- Featured Project: Trajectory Optimisation for Autonomous Drones -->
-<section class="slide-up delay-2" style="margin-bottom: 50px;">
+<section class="featured-project-section slide-up delay-2">
 <article class="glass-panel project-featured" id="trajectory-optimization">
 <img alt="Rover autonome à côté de l'ordinateur contrôlant le système expérimental" class="project-featured-image system-chain-featured-image" src="../paco-showcase/assets/images/system_chain_v01.jpg"/>
 <div class="project-featured-overlay"></div>
 <div class="project-featured-content">
 <span class="page-subtitle project-featured-eyebrow">// RECHERCHE INTERNATIONALE · SINGAPOUR</span>
 <h2><span class="desktop-only">Optimisation de trajectoires pour drones autonomes</span><span class="mobile-only">Trajectoires pour drones autonomes</span></h2>
-<p class="mobile-only mobile-summary"><strong>CNRS@CREATE, Singapour.</strong> Optimisation de trajectoires et évitement des collisions pour les drones autonomes, avec validation sur rovers. <strong>Co-auteur d’un article en cours d’évaluation.</strong></p>
-<p class="desktop-only">Stage de recherche de trois mois au <strong>CNRS@CREATE, à Singapour</strong> (juin–août 2026), en collaboration avec le laboratoire PIMM à Paris, dans un environnement de recherche international de haut niveau. Développement en équipe de méthodes d’<strong>optimisation de trajectoires et d’évitement des collisions</strong>, avec des applications au guidage de <strong>drones autonomes</strong>. La chaîne perception–guidage–commande a été validée expérimentalement sur des rovers, en comparant simulations et essais.</p>
+<p class="mobile-only mobile-summary"><strong>CNRS@CREATE, Singapour.</strong> Dans le cadre de DesCartes, nous avons étudié comment un drone peut contourner des obstacles fixes et ajuster sa trajectoire quand un autre engin croise sa route. Nous avons testé la méthode sur des rovers au sol. <strong>Co-auteur d’un article en cours d’évaluation.</strong></p>
+<p class="desktop-only">Lors de mon stage au <strong>CNRS@CREATE, à Singapour</strong> (juin–août 2026), j’ai poursuivi un projet lancé au laboratoire PIMM des Arts et Métiers dans le cadre de <strong>DesCartes</strong>, un programme de recherche sur les villes intelligentes. En ville, un drone chargé d’inspecter une infrastructure ou de livrer un colis doit contourner les obstacles fixes et réagir si un autre engin croise sa route. En équipe, nous avons développé une méthode qui planifie le trajet, puis l’ajuste en temps réel pour éviter les collisions. Nous avons testé la chaîne perception–guidage–commande sur des rovers au sol, en comparant les trajectoires mesurées aux simulations.</p>
 <p class="desktop-only">J’ai contribué à la <strong>rédaction d’un article scientifique en tant que co-auteur</strong>, présentant les méthodes développées et leur validation expérimentale. L’article a été soumis au <em>Journal of Control, Automation and Electrical Systems</em> et est <strong>en cours d’évaluation</strong>.</p><h3 class="research-tools-heading">// OUTILS ET COMPOSANTS</h3>
 <div class="tech-stack-row project-featured-tags">
 <span class="tech-badge">Python</span>
@@ -163,43 +135,25 @@
 </div>
 </article>
 </section>
-<section aria-labelledby="amspace-title" class="amspace-project-section" id="amspace">
-<a aria-label="Découvrir le projet de mini-fusée sur le site AMSPACE (nouvel onglet)" class="beyond-feature featured-card-link research-experience-link amspace-feature-link slide-up delay-2" href="https://amspace.fr/mini-fusee" rel="noopener noreferrer" target="_blank">
-<div class="amspace-hero">
-<img alt="La Terre vue depuis l’espace, image de fond de l’accueil AMSPACE" class="amspace-hero-background" height="1278" src="../assets/images/beyond/amspace-earth-background.webp" width="1920"/>
-<img alt="Logo CNES" class="amspace-cnes-logo" height="1024" src="../assets/images/logos/cnes-white.png" width="942"/>
-</div>
-<div class="beyond-copy">
-<div class="beyond-eyebrow">
-<span class="beyond-kicker"><i aria-hidden="true" class="fas fa-rocket"></i> AMSPACE</span>
-<span class="beyond-date">C’Space · CNES &amp; Planète Sciences</span>
-</div>
-<h2 id="amspace-title"><span class="desktop-only">Participation au concours de fusées C’Space du CNES</span><span class="mobile-only">Mini-fusée C’Space · concours CNES</span></h2>
-<p class="mobile-only mobile-summary"><strong>Responsable théorie et intégration</strong> : expériences embarquées, CFD et vérifications techniques pour le concours du <strong>CNES et de Planète Sciences</strong>.</p>
-<p class="amspace-context desktop-only"><strong>C’Space</strong> est un rendez-vous national de projets spatiaux étudiants, organisé par le <strong>CNES et Planète Sciences</strong>. Le défi : concevoir, fabriquer et tester une fusée capable d’emporter des expériences scientifiques et de revenir sous parachute, en respectant un cahier des charges de sécurité et de qualification technique. Avec AMSPACE, l’association astronautique des Arts et Métiers, nous avons développé une mini-fusée à fuselage en carbone pour y participer.</p>
-<p class="amspace-role desktop-only"><strong>Responsable du pôle théorique et intégration</strong></p>
-<p class="desktop-only">J’ai coordonné les travaux de théorie et d’intégration avec les autres pôles, en reliant les simulations, les expériences embarquées et les exigences techniques du véhicule. Mon objectif : assurer leur cohérence avant la présentation de la fusée au concours.</p>
-<dl class="amspace-contributions desktop-only">
-<div>
-<dt>Expériences embarquées</dt>
-<dd>Conception et mise en place des expériences, en coordination avec l’équipe d’instrumentation, pour étudier la <strong>pression, la vitesse et les charges en vol</strong> et confronter les modèles aux futures mesures.</dd>
-</div>
-<div>
-<dt>Simulation aérodynamique</dt>
-<dd>Réalisation en équipe de <strong>simulations CFD</strong> pour analyser les écoulements autour de la fusée et la distribution de pression, et appuyer les choix de conception aérodynamique.</dd>
-</div>
-<div>
-<dt>Intégration et qualification</dt>
-<dd>Coordination de l’intégration des expériences et des sous-systèmes, réalisation des <strong>vérifications techniques</strong> et préparation des éléments de qualification requis avant la présentation à C’Space.</dd>
-</div>
-</dl>
-<div aria-label="Compétences mobilisées" class="beyond-tags desktop-only"><span>CFD</span><span>Expérimentation</span><span>Intégration systèmes</span><span>Qualification technique</span><span>Coordination d’équipe</span></div>
-<div class="research-experience-footer amspace-footer">
-<span class="research-experience-cta">Découvrir le projet sur AMSPACE <i aria-hidden="true" class="fas fa-arrow-right"></i></span>
-<img alt="Logo AMSPACE" class="institution-logo amspace-logo" height="500" loading="lazy" src="../assets/images/logos/amspace.png" width="500"/>
-</div>
-</div>
-</a>
+<section class="featured-project-section slide-up delay-2" id="amspace" aria-labelledby="amspace-title">
+  <article class="glass-panel project-featured">
+    <img class="project-featured-image amspace-project-image" src="../assets/images/beyond/amspace-earth-background.webp" width="1920" height="1278" alt="" loading="lazy" decoding="async"/>
+    <div class="project-featured-overlay"></div>
+    <div class="project-featured-content">
+      <span class="page-subtitle project-featured-eyebrow">PROJET ÉTUDIANT · AMSPACE</span>
+      <h2 id="amspace-title"><span class="desktop-only">Mini-fusée expérimentale pour C’Space</span><span class="mobile-only">Mini-fusée C’Space</span></h2>
+      <p class="mobile-only mobile-summary">Avec AMSPACE aux Arts et Métiers, nous avons préparé une mini-fusée pour recueillir des mesures en vol puis la récupérer sous parachute à C’Space. J’ai coordonné les simulations et l’intégration des expériences en vue de la qualification.</p>
+      <p class="desktop-only">Avec <strong>AMSPACE</strong>, l’association étudiante d’astronautique des Arts et Métiers, nous avons développé une mini-fusée à fuselage en fibre de carbone pour <strong>C’Space</strong>, la campagne nationale où le CNES et Planète Sciences accompagnent les équipes étudiantes jusqu’au lancement. La fusée devait mesurer la pression, la vitesse et les efforts en vol, puis être récupérée sous parachute. Ces données devaient servir à vérifier nos modèles aérodynamiques et structuraux.</p>
+      <p class="desktop-only">J’ai piloté le <strong>pôle théorique et intégration</strong>. Avec l’équipe, j’ai utilisé la CFD pour étudier l’écoulement autour de la fusée et éclairer les choix de conception. J’ai travaillé avec le pôle instrumentation pour intégrer les expériences embarquées, puis participé aux vérifications techniques et à la préparation du dossier de qualification.</p>
+      <div class="research-hero-footer">
+        <a class="action-link project-featured-link" href="https://amspace.fr/mini-fusee" rel="noopener noreferrer" target="_blank" aria-label="Voir le projet de mini-fusée sur le site d’AMSPACE (nouvel onglet)">Voir le projet</a>
+        <div class="research-affiliation project-featured-logos">
+          <img src="../assets/images/logos/amspace.png" width="500" height="500" alt="AMSPACE" loading="lazy" decoding="async"/>
+          <img src="../assets/images/logos/cnes-color.png" width="200" height="200" alt="CNES" loading="lazy" decoding="async"/>
+        </div>
+      </div>
+    </div>
+  </article>
 </section>
 <div class="projects-grid slide-up delay-3">
 <!-- Project: Rim-Driven Hydraulic Turbine -->
@@ -486,7 +440,15 @@
 </article>
 </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+    <a href="https://www.nasa.gov/armstrong/capabilities-facilities/aircraft-at-armstrong/">Photo · NASA / Jim Ross</a>
+  </div>
+</footer>
 </div>
-<script src="../assets/js/script.js?v=12"></script>
+<script src="../assets/js/script.js?v=13"></script>
 </body>
 </html>

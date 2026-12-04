@@ -1,0 +1,186 @@
+.homepage .resume-main {
+  max-width: 59rem;
+  padding: clamp(1.4rem, 4vw, 2.8rem) clamp(0.75rem, 4vw, 2rem) 3.5rem;
+}
+
+.resume-heading {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--site-nav-rule);
+}
+
+.resume-actions,
+.resume-language-options,
+.resume-toolbar,
+.resume-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.resume-actions {
+  gap: 0.5rem;
+}
+
+.resume-language-options {
+  margin-right: auto;
+}
+
+.resume-main [hidden] {
+  display: none;
+}
+
+.resume-main :is(button, .resume-open, .resume-download) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--site-nav-ink);
+  font: 600 0.85rem/1.25 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.resume-main .resume-open,
+.resume-main button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--site-nav-rule);
+  background: #fff;
+}
+
+.resume-main .resume-open:hover {
+  border-color: #aebbc5;
+}
+
+.resume-main .resume-download {
+  background: var(--site-nav-ink);
+  color: #fff;
+}
+
+.resume-main .resume-download:hover {
+  background: #293b49;
+}
+
+.resume-main :focus-visible {
+  outline: 2px solid #265b7b;
+  outline-offset: 2px;
+}
+
+.resume-toolbar {
+  position: sticky;
+  top: calc(61px + env(safe-area-inset-top, 0px));
+  z-index: 2;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid var(--site-nav-rule);
+  background: var(--site-nav-surface);
+}
+
+.resume-zoom {
+  gap: 0;
+}
+
+.resume-main .resume-zoom button {
+  min-width: 44px;
+  font-size: 1.15rem;
+}
+
+.resume-main button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+
+.resume-zoom-level {
+  min-width: 3.25rem;
+  text-align: center;
+  color: var(--site-nav-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-viewport {
+  overflow-x: auto;
+}
+
+.resume-pages {
+  width: max-content;
+  min-width: 100%;
+}
+
+.resume-sheet {
+  position: relative;
+  margin-inline: auto;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--site-nav-rule);
+}
+
+.resume-sheet + .resume-sheet {
+  margin-top: 0.8rem;
+}
+
+.resume-sheet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 1px solid var(--site-nav-rule);
+  outline-offset: -1px;
+}
+
+/* PDF.js text-layer coordinates are in PDF points, scaled to the canvas. */
+.resume-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  color: transparent;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  --min-font-size: 1;
+}
+
+.resume-text :is(span, br) {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+  cursor: text;
+}
+
+.resume-text > :not(.markedContent),
+.resume-text .markedContent span:not(.markedContent) {
+  font-size: calc(var(--total-scale-factor) * var(--min-font-size) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+
+.resume-text .markedContent {
+  display: contents;
+}
+
+.resume-text ::selection {
+  color: transparent;
+  background: #7aaee56b;
+}
+
+.resume-document-link {
+  position: absolute;
+}
+
+.resume-document-link:hover {
+  background: #7aaee52e;
+}
+
+@media (max-width: 959px) {
+  .resume-toolbar {
+    top: calc(57px + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-language-options {
+    width: 100%;
+  }
+}

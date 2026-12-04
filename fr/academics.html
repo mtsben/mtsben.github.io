@@ -7,7 +7,7 @@
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Formation | Mathis Benchikh</title><link href="../en/academics.html" hreflang="en" rel="alternate"/><link href="academics.html" hreflang="fr" rel="alternate"/><link href="../en/academics.html" hreflang="x-default" rel="alternate"/>
+<title>Mon parcours académique | Mathis Benchikh</title><link href="../en/academics.html" hreflang="en" rel="alternate"/><link href="academics.html" hreflang="fr" rel="alternate"/><link href="../en/academics.html" hreflang="x-default" rel="alternate"/>
 <link href="../assets/css/style.css?v=10" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -15,131 +15,163 @@
 <link href="../assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="../assets/icons/site.webmanifest" rel="manifest"/>
 <meta content="#0f1115" name="theme-color"/>
-<style>
-    /* === STYLE INTERACTIF SPÉCIFIQUE POUR LA PRÉPA === */
-    .cpge-panel {
-        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    /* AU SURVOL (HOVER) -> JUSTE LE CONTOUR ORANGE (Pas de lumière) */
-    .cpge-panel:hover {
-        transform: translateY(-5px);
-        /* Juste la ligne de bordure qui change de couleur */
-        border-color: #c7ced8 !important;
-        /* Ombre noire standard pour la profondeur (pas de couleur ici) */
-        box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5) !important;
-        z-index: 50;
-    }
-  </style>
-<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=27" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=33" rel="stylesheet"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../assets/js/analytics.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/portfolio-sections.css?v=5"/>
+<link rel="stylesheet" href="../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
-<body class="homepage">
+<body class="homepage portfolio-page">
+<script src="../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">ÉLÈVE-INGÉNIEUR<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item" href="index.html">
-<i class="fas fa-home"></i> Accueil
-        </a>
-<a class="nav-item" href="projects.html">
-<i class="fas fa-code-branch"></i> Projets
-        </a>
-<a class="nav-item" href="resume.html">
-<i class="fas fa-file-alt"></i> CV
-        </a>
-<a class="nav-item active" href="academics.html">
-<i class="fas fa-graduation-cap"></i> Formation
-        </a>
-<a class="nav-item" href="experience.html">
-<i class="fas fa-briefcase"></i> Expérience
-        </a>
-<a class="nav-item" href="beyond.html">
-<i class="fas fa-compass"></i> Au-delà de l’ingénierie
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Profil LinkedIn de Mathis Benchikh" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-             style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-             onmouseover="this.style.color='#111827'"
-             onmouseout="this.style.color='#7a8595'">
-            <i class="fab fa-github"></i>
-          </a> -->
-<a aria-label="Écrire à Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
-<main class="main-content">
-<header class="page-header slide-up delay-1">
-<div>
-<h1 class="page-title">Parcours académique</h1>
-<p style="color: #94a3b8; margin-top: 5px; font-size: 1rem; max-width: 650px;">Un parcours associant mécanique, simulation et conception aérospatiale, de la classe préparatoire scientifique au double diplôme Arts et Métiers–Cranfield.</p>
-</div>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="projects.html">Projets</a>
+      <a href="resume.html">CV</a>
+      <a href="experience.html">Expérience</a>
+      <a href="academics.html" aria-current="page">Formation</a>
+      <a href="beyond.html">Au-delà de l’ingénierie</a>
+    </nav>
+  </div>
 </header>
-<div class="content-grid"><div class="col-12 glass-panel education-panel slide-up delay-2" style="border-left: 4px solid #7c3aed;">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-<div><h2 style="margin-bottom: 5px;">Cranfield University</h2><span class="page-subtitle" style="font-size: 1rem;">CRANFIELD · ROYAUME-UNI&nbsp;<img alt="" aria-hidden="true" src="../assets/icons/flag-uk.svg" width="24" height="12" style="width: 24px; height: 12px; vertical-align: middle;"/></span></div>
-<div style="text-align: right;"><span class="tech-badge">SEPT. 2026 – SEPT. 2027</span></div>
-</div>
-<div style="display: flex; gap: 40px; flex-wrap: wrap;">
-<div style="flex: 2; min-width: 300px;">
-<p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>MSc Aerospace Vehicle Design — Double diplôme Arts et Métiers</strong></p><p>Une année consacrée à la conception de véhicules aérospatiaux, aux systèmes d’aéronef et à leur intégration. Cette formation complète le diplôme d’ingénieur généraliste des Arts et Métiers.</p>
-<p>Cranfield est une université britannique reconnue pour son expertise en ingénierie aérospatiale et ses liens étroits avec <strong>Airbus</strong>, <strong>Rolls-Royce</strong> et <strong>BAE Systems</strong>. Elle est la <strong>seule université en Europe</strong> à disposer de <strong>son propre aéroport et de sa propre flotte d’avions</strong>.</p>
-<div class="personal-metrics" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.05);">
-<div style="display: flex; gap: 30px; margin-top: 10px; flex-wrap: wrap;"><div><span style="font-size: 1.5rem; font-weight: 700; color: #7c3aed;">En cours</span><span style="display: block; font-size: 0.8rem; color: #64748b;">MSc Aerospace Vehicle Design</span></div><div><span style="font-size: 1.5rem; font-weight: 700; color: #7c3aed;">Top 10 mondial</span><span style="display: block; font-size: 0.8rem; color: #64748b;">Aerospace Engineering<br/><a href="https://www.shanghairanking.com/rankings/gras/2024/AS0221" target="_blank" rel="noopener noreferrer" style="color: inherit;">ShanghaiRanking · 2024</a></span></div><div><span style="font-size: 1.5rem; font-weight: 700; color: #7c3aed;">Double diplôme</span><span style="display: block; font-size: 0.8rem; color: #64748b;">Arts et Métiers · Cranfield</span></div></div>
-</div><section class="coursework"><h3>Matières enseignées · 2026–2027</h3><dl><div><dt>Systèmes d’aéronef</dt><dd>Architecture et intégration des systèmes</dd></div><div><dt>Aérodynamique</dt><dd>Analyse des écoulements et performances</dd></div><div><dt>Stabilité et contrôle</dt><dd>Dynamique du vol et guidage-commande</dd></div><div><dt>Structures composites</dt><dd>Conception et dimensionnement</dd></div><div><dt>Certification et sécurité</dt><dd>Exigences applicables aux véhicules aérospatiaux</dd></div><div><dt>Conception intégrée</dt><dd>Conception préliminaire d’aéronef, voilure et propulsion</dd></div></dl></section>
-</div>
-<div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 15px;"><div style="aspect-ratio: 3 / 2; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Avion de Cranfield University sur le campus" width="330" height="220" src="../assets/images/personal/cranfield-university.jpg" style="width: 100%; height: 100%; object-fit: cover;"/></div><div style="aspect-ratio: 3 / 2; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Moteurs aéronautiques dans les installations de Cranfield University" width="1200" height="628" loading="lazy" src="../assets/images/personal/msc-aerospace.png" style="width: 100%; height: 100%; object-fit: cover; object-position: 65% center;"/></div></div>
-</div>
-<div class="institution-logo-footer"><img alt="Logo de Cranfield University" class="institution-logo" height="61" loading="lazy" src="../assets/images/logos/cranfield-university.svg" width="61"/></div>
-</div><div class="col-12 glass-panel education-panel slide-up delay-3" style="border-left: 4px solid #38bdf8;">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-<div><h2 style="margin-bottom: 5px;">Arts et Métiers</h2><span class="page-subtitle" style="font-size: 1rem;">PARIS · CHÂLONS-EN-CHAMPAGNE, FRANCE&nbsp;<img alt="" aria-hidden="true" src="../assets/icons/flag-fr.svg" width="24" height="16" style="width: 24px; height: 16px; vertical-align: middle;"/></span></div>
-<div style="text-align: right;"><span class="tech-badge">SEPT. 2024 – JUIN 2027</span></div>
-</div>
-<div style="display: flex; gap: 40px; flex-wrap: wrap;">
-<div style="flex: 2; min-width: 300px;">
-<p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>Diplôme d’ingénieur généraliste</strong></p><p>Programme de <strong>trois ans</strong> visant à former des ingénieurs généralistes, avec une dominante en <strong>génie mécanique</strong> et en <strong>génie industriel</strong>. Il développe des compétences en conception, dimensionnement, simulation numérique et organisation des systèmes de production.</p>
-<p>Membre fondateur de ParisTech, Arts et Métiers est reconnue pour son excellence en génie mécanique et en génie industriel. Sa formation exigeante associe les fondements théoriques de la physique à des applications industrielles concrètes.</p>
-<div class="personal-metrics" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.05);">
-<div style="display: flex; gap: 30px; margin-top: 10px; flex-wrap: wrap;"><div><span style="font-size: 1.5rem; font-weight: 700; color: #38bdf8;">3,89 / 4</span><span style="display: block; font-size: 0.8rem; color: #64748b;">GPA<br/>Moyenne : 15,8/20</span></div><div><span style="font-size: 1.5rem; font-weight: 700; color: #38bdf8;">Top 9 %</span><span style="display: block; font-size: 0.8rem; color: #64748b;">Classement national<br/>110 / 1 200 élèves</span></div><div><span style="font-size: 1.5rem; font-weight: 700; color: #38bdf8;">Top 12 France</span><span style="display: block; font-size: 0.8rem; color: #64748b;">Écoles d’ingénieurs post-prépa<br/><a href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-post-prepa/" target="_blank" rel="noopener noreferrer" style="color: inherit;">Le Figaro · 2026</a></span></div></div>
-</div><div class="tech-stack-row"><span class="tech-badge">Mécanique des structures</span><span class="tech-badge">Mécanique des fluides</span><span class="tech-badge">Thermodynamique</span><span class="tech-badge">Simulation numérique</span><span class="tech-badge">Conception mécanique</span><span class="tech-badge">Commande</span></div>
-</div>
-<div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 15px;"><div style="height: 150px; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Campus Arts et Métiers" src="../assets/images/common/ensam1.jpg" style="width: 100%; height: 100%; object-fit: cover;"/></div><div style="height: 150px; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Laboratoire Arts et Métiers" src="../assets/images/common/photo-labo-ensam.png" style="width: 100%; height: 100%; object-fit: cover;"/></div></div>
-</div>
-<div class="institution-logo-footer"><img alt="Logo Arts et Métiers" class="institution-logo" height="199" loading="lazy" src="../assets/images/logos/arts-et-metiers-fr.png" width="664"/></div>
-</div><div class="col-12 glass-panel education-panel slide-up delay-3 cpge-panel" style="border-left: 4px solid #22d3ee;">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-<div><h2 style="margin-bottom: 5px;">Lycée Claude Fauriel</h2><span class="page-subtitle" style="font-size: 1rem;">SAINT-ÉTIENNE, FRANCE&nbsp;<img alt="" aria-hidden="true" src="../assets/icons/flag-fr.svg" width="24" height="16" style="width: 24px; height: 16px; vertical-align: middle;"/></span></div>
-<div style="text-align: right;"><span class="tech-badge">2022 – 2024</span></div>
-</div>
-<div style="display: flex; gap: 40px; flex-wrap: wrap;">
-<div style="flex: 2; min-width: 300px;">
-<p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>Classes préparatoires — MPSI puis MP*</strong></p><p>Deux années de préparation intensive aux <strong>concours d’entrée des grandes écoles d’ingénieurs</strong>, avec un enseignement approfondi en mathématiques, en physique et en sciences de l’ingénieur. Parcours MPSI puis MP*, une classe étoilée réservée aux meilleurs élèves.</p>
-<div class="personal-metrics" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.05);">
-<div style="display: flex; gap: 30px; margin-top: 10px; flex-wrap: wrap;"><div><span style="font-size: 1.5rem; font-weight: 700; color: #22d3ee;">Top 8 / 47</span><span style="display: block; font-size: 0.8rem; color: #64748b;">Classement en MP*</span></div></div>
-</div><div class="tech-stack-row"><span class="tech-badge">Mathématiques</span><span class="tech-badge">Physique</span><span class="tech-badge">Sciences de l’ingénieur</span></div>
-</div>
-<div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 15px;"><div style="height: 150px; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Façade historique du lycée Claude Fauriel à Saint-Étienne" width="1920" height="1080" loading="lazy" src="../assets/images/personal/lycee-claude-fauriel.png" style="width: 100%; height: 100%; object-fit: cover;"/></div><div style="height: 150px; border: 1px solid #334155; overflow: hidden; border-radius: 4px;"><img alt="Équations illustrant l’analyse mathématique" class="academic-math-illustration" width="1013" height="255" loading="lazy" src="../assets/images/personal/fauriel_dessous_illustration.jpg" style="width: 100%; height: 100%; object-fit: contain;"/></div></div>
-</div>
-<div class="institution-logo-footer"><img alt="Logo du lycée Claude Fauriel" class="institution-logo" height="145" loading="lazy" src="../assets/images/logos/lycee-claude-fauriel.png" width="297"/></div>
-</div></div>
+<main class="main-content portfolio-content">
+  <div class="portfolio-layout">
+    <header class="aviation-heading portfolio-heading">
+      <img class="aviation-heading-image" src="../assets/images/personal/cranfield-737-banner.webp" width="960" height="384" alt="" decoding="async"/>
+      <h1 class="page-title">Mon parcours académique</h1>
+    </header>
+
+    <article class="portfolio-entry portfolio-entry-feature" id="cranfield" aria-labelledby="cranfield-title">
+      <div class="portfolio-entry-body">
+        <header class="portfolio-entry-header">
+          <div>
+            <div class="portfolio-entry-meta">
+              <span class="portfolio-entry-period"><time datetime="2026-09">Sept. 2026</time> – <time datetime="2027-09">sept. 2027</time></span>
+              <span class="portfolio-entry-place">Cranfield, Royaume-Uni</span>
+            </div>
+            <h2 class="portfolio-entry-title" id="cranfield-title">Cranfield University</h2>
+            <p class="portfolio-entry-role">MSc Aerospace Vehicle Design, parcours Aircraft Design (en cours)</p>
+          </div>
+          <div class="portfolio-entry-logos">
+            <img class="portfolio-logo--cranfield" src="../assets/images/logos/cranfield-university.svg" width="61" height="61" alt="" decoding="async"/>
+          </div>
+        </header>
+        <div class="portfolio-entry-copy">
+          <p>Je prépare ce master en double diplôme avec les Arts et Métiers. Le parcours Aircraft Design suit les étapes de la conception d’un avion, de l’architecture générale au dimensionnement de ses structures et à l’intégration de ses systèmes. Le campus dispose de son propre aérodrome et d’avions utilisés pour la recherche et l’enseignement.</p>
+          <p><strong>Cours principaux.</strong> Conception préliminaire, aérodynamique et performances, stabilité et contrôle du vol, systèmes d’aéronef, calcul des charges, calcul détaillé des structures (assemblages et flambement), structures composites, sécurité et certification.</p>
+          <p>Cranfield figurait parmi les dix premières universités mondiales en génie aérospatial en 2024. <a href="https://www.shanghairanking.com/rankings/gras/2024/AS0221">ShanghaiRanking 2024</a></p>
+          <h3>Projet Cobalt Blue 3</h3>
+          <p>Dans ce projet de groupe soutenu par Safran, nous concevons un avion civil dont les moteurs brûlent de l’hydrogène. Je travaille sur le réservoir arrière d’hydrogène liquide et sur son intégration dans la structure du fuselage.</p>
+          <p>J’ai étudié les référentiels CS-23 et CS-25, puis calculé sous Excel les efforts tranchants et les moments fléchissants liés aux charges latérales du fuselage. L’étude servait à vérifier si la conception répondait aux exigences CS-25 dans les cas de vol asymétrique étudiés.</p>
+        </div>
+        <a class="portfolio-entry-link" href="https://www.cranfield.ac.uk/AircraftDesign">Voir le programme Aircraft Design <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="portfolio-feature-media portfolio-feature-media--photos">
+        <figure>
+          <img class="portfolio-feature-image portfolio-feature-image--flight-group" src="../assets/images/personal/cranfield-flight-experience.jpeg" width="2048" height="1536" alt="Participants au module Flight Experience devant un avion de Cranfield University" loading="lazy" decoding="async"/>
+          <figcaption>Photo de groupe du module Flight Experience à Cranfield.</figcaption>
+        </figure>
+        <figure>
+          <img class="portfolio-feature-image" src="../assets/images/personal/msc-aerospace.png" width="1200" height="628" alt="Vue de face d’un turboréacteur dans un atelier de Cranfield" loading="lazy" decoding="async"/>
+          <figcaption>Un turboréacteur dans les installations de Cranfield.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="portfolio-entry portfolio-entry-feature" id="arts-et-metiers" aria-labelledby="arts-et-metiers-title">
+      <div class="portfolio-entry-body">
+        <header class="portfolio-entry-header">
+          <div>
+            <div class="portfolio-entry-meta">
+              <span class="portfolio-entry-period"><time datetime="2024-09">Sept. 2024</time> – <time datetime="2027-06">juin 2027</time></span>
+              <span class="portfolio-entry-place">Paris et Châlons-en-Champagne, France</span>
+            </div>
+            <h2 class="portfolio-entry-title" id="arts-et-metiers-title">Arts et Métiers</h2>
+            <p class="portfolio-entry-role">Diplôme d’ingénieur généraliste, génie mécanique et industriel (en cours)</p>
+          </div>
+          <div class="portfolio-entry-logos">
+            <img src="../assets/images/logos/arts-et-metiers-fr.png" width="664" height="199" alt="" decoding="async"/>
+          </div>
+        </header>
+        <div class="portfolio-entry-copy">
+          <p>Le cursus généraliste des Arts et Métiers dure trois ans. J’y apprends à concevoir des systèmes mécaniques, à vérifier leur comportement par le calcul ou les essais, et à tenir compte des contraintes de fabrication et de production.</p>
+          <p><strong>Cours principaux.</strong> Mécanique des solides et des fluides, conception et dimensionnement, matériaux, vibrations, thermodynamique, électrotechnique, automatique et simulation par éléments finis.</p>
+          <p><strong>110e sur 1 200 élèves au classement national</strong>, soit environ les 9 % premiers. Moyenne de 15,8/20 (GPA de 3,89/4).</p>
+          <p>Arts et Métiers a été classée 12e des écoles d’ingénieurs post-prépa en 2026. <a href="https://s3-site.artsetmetiers.fr/public/2026-02/21_062%20classements%20Arts%20et%20Me%CC%81tiers_MAJ-2026_02_09.pdf">Palmarès 2026, Arts et Métiers</a></p>
+          <h3>Projet de turbine hydraulique</h3>
+          <p>En équipe, nous avons conçu une turbine hydraulique dont la génératrice est placée sur la périphérie du rotor. J’ai dimensionné et modélisé la turbine sous CATIA V5, simulé l’écoulement sous STAR-CCM+ et participé aux essais en soufflerie sur un rotor de 150 mm imprimé en 3D. Le rendement de 75,6 % correspond au résultat de la simulation.</p>
+        </div>
+        <a class="portfolio-entry-link" href="projects/turbine.html">Voir le projet de turbine <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="portfolio-feature-media portfolio-feature-media--workshop">
+        <figure>
+          <img class="portfolio-feature-image" src="../assets/images/common/ensam1.jpg" width="4000" height="1800" alt="Bâtiments du campus Arts et Métiers autour d’une cour" loading="lazy" decoding="async"/>
+          <figcaption>Campus des Arts et Métiers.</figcaption>
+        </figure>
+        <figure>
+          <video class="portfolio-feature-video" autoplay loop controls muted playsinline preload="metadata" width="576" height="1024" poster="../assets/images/personal/arts-et-metiers-mise-en-forme.webp" aria-label="Mise en forme à chaud d’une pièce métallique dans un atelier des Arts et Métiers">
+            <source src="../assets/images/personal/arts-et-metiers-mise-en-forme.mp4" type="video/mp4"/>
+            <a href="../assets/images/personal/arts-et-metiers-mise-en-forme.mp4">Voir la vidéo de l’atelier</a>
+          </video>
+          <figcaption>Mise en forme à chaud d’une pièce métallique en atelier.</figcaption>
+        </figure>
+        <figure>
+          <video class="portfolio-feature-video" autoplay loop controls muted playsinline preload="metadata" width="576" height="1024" poster="../assets/images/personal/arts-et-metiers-coulage.webp" aria-label="Coulage de métal en fusion dans un moule">
+            <source src="../assets/images/personal/arts-et-metiers-coulage.mp4" type="video/mp4"/>
+            <a href="../assets/images/personal/arts-et-metiers-coulage.mp4">Voir la vidéo du coulage</a>
+          </video>
+          <figcaption>Coulage de métal en fusion dans un moule.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="portfolio-entry portfolio-entry-feature" id="fauriel" aria-labelledby="fauriel-title">
+      <div class="portfolio-entry-body">
+        <header class="portfolio-entry-header">
+          <div>
+            <div class="portfolio-entry-meta">
+              <span class="portfolio-entry-period"><time datetime="2022-09">Sept. 2022</time> – <time datetime="2024-06">juin 2024</time></span>
+              <span class="portfolio-entry-place">Saint-Étienne, France</span>
+            </div>
+            <h2 class="portfolio-entry-title" id="fauriel-title">Lycée Claude Fauriel</h2>
+            <p class="portfolio-entry-role">Classe préparatoire scientifique, MPSI puis MP*</p>
+          </div>
+          <div class="portfolio-entry-logos">
+            <img src="../assets/images/logos/lycee-claude-fauriel.png" width="297" height="145" alt="" decoding="async"/>
+          </div>
+        </header>
+        <div class="portfolio-entry-copy">
+          <p>Après le bac, j’ai suivi deux années de prépa pour préparer les concours d’entrée aux grandes écoles d’ingénieurs. J’ai étudié les mathématiques, la physique et les sciences de l’ingénieur en MPSI, puis approfondi les mathématiques et la physique en MP*, une classe sélective de deuxième année.</p>
+          <p>J’ai terminé <strong>parmi les huit premiers sur 47</strong> en MP*.</p>
+        </div>
+      </div>
+      <div class="portfolio-feature-media portfolio-feature-media--photos">
+        <figure>
+          <img class="portfolio-feature-image" src="../assets/images/personal/lycee-claude-fauriel.png" width="1920" height="1080" alt="Façade du lycée Claude Fauriel à Saint-Étienne" loading="lazy" decoding="async"/>
+          <figcaption>Façade du lycée Claude Fauriel.</figcaption>
+        </figure>
+        <figure>
+          <img class="portfolio-feature-image" src="../assets/images/personal/exercice-kholle-maths-prepa.png" width="1536" height="864" alt="Un étudiant résout un exercice de mathématiques au tableau" loading="lazy" decoding="async"/>
+          <figcaption>Illustration d’une khôlle de mathématiques en prépa.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+    <span><a href="https://commons.wikimedia.org/wiki/File:Digital_Aviation_Research_and_Technology_Centre.jpg">Photo recadrée · Groovy146</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
 </div>
-<script src="../assets/js/script.js?v=12"></script>
+<script src="../assets/js/script.js?v=13"></script>
 </body>
 </html>
 

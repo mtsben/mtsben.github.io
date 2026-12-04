@@ -1,0 +1,208 @@
+.navigation-takeoff {
+  position: fixed;
+  z-index: 9500;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #fbfcfd;
+}
+
+.navigation-takeoff--departing {
+  pointer-events: auto;
+  cursor: progress;
+}
+
+.takeoff-arrival .slide-up {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.takeoff-jump {
+  scroll-behavior: auto !important;
+}
+
+.takeoff-stage {
+  position: relative;
+  width: min(288px, 88vw);
+  height: 124px;
+}
+
+.takeoff-runway {
+  position: absolute;
+  inset: auto 0 25px;
+  height: 17px;
+  border-block: 1px solid #c9d5dc;
+  background: #ecf1f4;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
+}
+
+.takeoff-runway::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, #94a9b6 0 13px, transparent 13px) 0 / 24px 100%;
+  animation: takeoff-markings var(--takeoff-duration) ease-in var(--takeoff-offset) both;
+}
+
+.takeoff-shadow {
+  position: absolute;
+  bottom: 40px;
+  left: 13px;
+  width: 57px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16354a;
+  filter: blur(2px);
+  animation: takeoff-shadow var(--takeoff-duration) linear var(--takeoff-offset) both;
+}
+
+.takeoff-plane {
+  position: absolute;
+  left: 8px;
+  bottom: 41px;
+  width: 70px;
+  height: 32px;
+  transform-origin: 39% 83%;
+  animation: takeoff-flight var(--takeoff-duration) linear var(--takeoff-offset) both;
+}
+
+.takeoff-plane::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -49px;
+  width: 67px;
+  height: 26px;
+  background:
+    linear-gradient(90deg, transparent, #9eb5c2) 14px 2px / 42px 1px no-repeat,
+    linear-gradient(90deg, transparent, #6791a8) 0 11px / 66px 1px no-repeat,
+    linear-gradient(90deg, transparent, #7c9faf) 10px 18px / 41px 1px no-repeat,
+    linear-gradient(90deg, transparent, #a2bbc8) 25px 24px / 28px 1px no-repeat;
+  animation: takeoff-airflow var(--takeoff-duration) linear var(--takeoff-offset) both;
+}
+
+.takeoff-tail {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 22px;
+  height: 19px;
+  background: linear-gradient(135deg, #558298, #244e64 79%);
+  clip-path: polygon(0 0, 31% 0, 92% 85%, 100% 100%, 26% 100%);
+}
+
+.takeoff-fuselage {
+  position: absolute;
+  inset: 14px 2px auto 1px;
+  height: 12px;
+  border-radius: 70% 55% 39% 52% / 63% 98% 46% 55%;
+  background: linear-gradient(#60899d, #295970 48%, #173c53 89%);
+}
+
+.takeoff-fuselage::before,
+.takeoff-fuselage::after {
+  content: '';
+  position: absolute;
+  background: #c1dae5;
+}
+
+.takeoff-fuselage::before {
+  top: 3px;
+  right: 7px;
+  width: 8px;
+  height: 3px;
+  clip-path: polygon(0 0, 62% 0, 100% 100%, 14% 100%);
+}
+
+.takeoff-fuselage::after {
+  top: 5px;
+  left: 20px;
+  width: 26px;
+  height: 2px;
+  background: repeating-linear-gradient(to right, #b2cedd 0 2px, transparent 2px 5px);
+}
+
+.takeoff-wing {
+  position: absolute;
+  top: 20px;
+  left: 21px;
+  width: 26px;
+  height: 11px;
+  background: linear-gradient(#416f84, #183e55);
+  clip-path: polygon(30% 0, 96% 0, 70% 45%, 26% 100%, 0 90%);
+}
+
+.takeoff-engine {
+  position: absolute;
+  top: 25px;
+  left: 34px;
+  width: 11px;
+  height: 5px;
+  border-radius: 65% 50% 50% 45%;
+  background: linear-gradient(#527b90, #173c53);
+}
+
+.takeoff-gear {
+  position: absolute;
+  top: 24px;
+  left: 29px;
+  width: 29px;
+  height: 8px;
+  background: linear-gradient(#426174, #426174) 1px 0 / 1px 5px no-repeat,
+    linear-gradient(#426174, #426174) 25px 0 / 1px 5px no-repeat;
+  transform-origin: top;
+  animation: takeoff-gear var(--takeoff-duration) linear var(--takeoff-offset) both;
+}
+
+.takeoff-gear::before,
+.takeoff-gear::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #1a3447;
+}
+
+.takeoff-gear::after { right: 1px; }
+
+@keyframes takeoff-flight {
+  0% { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.55, 0.07, 0.8, 0.45); }
+  45% { transform: translate(74px, 0); }
+  57% { transform: translate(104px, -5px) rotate(-9deg); }
+  74% { transform: translate(144px, -23px) rotate(-14deg); }
+  100% { transform: translate(196px, -61px) rotate(-17deg); }
+}
+
+@keyframes takeoff-airflow {
+  0%, 20% { opacity: 0; transform: translateX(16px); }
+  45% { opacity: 0.68; transform: translateX(0); }
+  71% { opacity: 0.48; transform: translateX(-15px); }
+  100% { opacity: 0; transform: translateX(-32px); }
+}
+
+@keyframes takeoff-shadow {
+  0% { opacity: 0.19; transform: translateX(0); animation-timing-function: cubic-bezier(0.55, 0.07, 0.8, 0.45); }
+  45% { opacity: 0.19; transform: translateX(74px); }
+  75% { opacity: 0.09; transform: translate(147px, 1px) scale(1.16); }
+  100% { opacity: 0; transform: translate(196px, 3px) scale(1.35); }
+}
+
+@keyframes takeoff-markings {
+  from { background-position: 0; }
+  to { background-position: -48px; }
+}
+
+@keyframes takeoff-gear {
+  0%, 57% { opacity: 1; transform: scaleY(1); }
+  76%, 100% { opacity: 0; transform: scaleY(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-takeoff { display: none; }
+}

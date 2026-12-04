@@ -78,85 +78,54 @@
         transform: scale(1.05);
     }
   </style>
-<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=27" rel="stylesheet"/><meta content="Mathis Benchikh — double diplôme Arts et Métiers–Cranfield, projets d’ingénierie aérospatiale et recherche de stage de 4 à 6 mois à partir de mai 2027." name="description"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Mathis Benchikh" name="author"/><link href="../assets/css/personalization.css?v=33" rel="stylesheet"/><meta content="Mathis Benchikh — double diplôme Arts et Métiers–Cranfield, projets d’ingénierie aérospatiale et recherche de stage de 4 à 6 mois à partir de mai 2027." name="description"/><link rel="stylesheet" href="../assets/css/analytics.css?v=1"/>
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../assets/js/analytics.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site-navigation.css?v=3"/>
+<link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage">
+<script src="../assets/js/navigation-transition.js?v=4"></script>
 <div class="app-layout">
-<!-- ===================== SIDEBAR ===================== -->
-<aside class="sidebar slide-up">
-<div class="profile-section">
-<a href="index.html" style="text-decoration: none; color: inherit;">
-<span class="logo-text">MB.</span>
-</a>
-<span class="role-text">ÉLÈVE-INGÉNIEUR<br/>Arts et Métiers · Cranfield</span>
-</div>
-<nav class="nav-links">
-<a class="nav-item active" href="index.html">
-<i class="fas fa-home"></i> Accueil
-        </a>
-<a class="nav-item" href="projects.html">
-<i class="fas fa-code-branch"></i> Projets
-        </a>
-<a class="nav-item" href="resume.html">
-<i class="fas fa-file-alt"></i> CV
-        </a>
-<a class="nav-item" href="academics.html">
-<i class="fas fa-graduation-cap"></i> Formation
-        </a>
-<a class="nav-item" href="experience.html">
-<i class="fas fa-briefcase"></i> Expérience
-        </a>
-<a class="nav-item" href="beyond.html">
-<i class="fas fa-compass"></i> Au-delà de l’ingénierie
-        </a>
-</nav>
-<div class="sidebar-footer">
-<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
-<a aria-label="Profil LinkedIn de Mathis Benchikh" href="https://www.linkedin.com/in/mathis-benchikh-968475348/" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
-<i class="fab fa-linkedin"></i>
-</a>
-<!-- <a href="https://github.com/mtsben" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile"
-       style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;"
-       onmouseover="this.style.color='#111827'"
-       onmouseout="this.style.color='#7a8595'">
-      <i class="fab fa-github"></i>
-    </a> -->
-<a aria-label="Écrire à Mathis Benchikh" href="mailto:benchikh.mathis@gmail.com" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
-<i class="fas fa-envelope"></i>
-</a>
-</div>
-<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2026 Mathis Benchikh</p>
-</div>
-</aside>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="index.html"><span>Mathis Benchikh</span><span class="site-wordmark-label">Portfolio</span></a>
+    <nav class="site-navigation" id="portfolio-navigation" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="projects.html">Projets</a>
+      <a href="resume.html">CV</a>
+      <a href="experience.html">Expérience</a>
+      <a href="academics.html">Formation</a>
+      <a href="beyond.html">Au-delà de l’ingénierie</a>
+    </nav>
+  </div>
+</header>
 <!-- ===================== MAIN ===================== -->
-<main class="main-content">
-<header class="page-header slide-up delay-1" style="background: transparent; box-shadow: none; padding: 0; margin-bottom: 40px;">
+<main class="main-content dashboard-main">
+<header class="page-header dashboard-heading aviation-heading slide-up delay-1">
+<img class="aviation-heading-image" src="../assets/images/personal/msc-aerospace-banner.webp" width="960" height="502" alt="" decoding="async"/>
 <div>
-<h1 class="page-title"><span class="desktop-only">Vue d’ensemble · Mathis BENCHIKH</span><span class="mobile-only">Vue d’ensemble</span></h1>
+<h1 class="page-title">Vue d’ensemble</h1>
 </div>
 </header>
 <div class="content-grid">
-<!-- ===== Intro / Pitch ===== -->
-<div class="col-8 dashboard-intro glass-panel slide-up delay-2">
+<div class="dashboard-overview">
+<div class="dashboard-intro glass-panel slide-up delay-2">
 <h2 class="desktop-only">Ingénierie aérospatiale</h2>
 <div class="mobile-only dashboard-intro-heading">
 <span class="dashboard-intro-avatar"><img alt="Portrait de Mathis Benchikh" width="1065" height="1600" src="../assets/images/personal/portrait-mathis-2.jpeg"/></span>
 <h2>Mathis Benchikh</h2>
 </div>
-<p class="desktop-only">Je suis <strong>Mathis BENCHIKH</strong>, élève-ingénieur en double diplôme aux <strong>Arts et Métiers</strong> et à <strong>Cranfield University</strong>, où je prépare le <strong>MSc Aerospace Vehicle Design</strong>. Passionné depuis l’enfance par le vol et l’exploration, je développe un profil polyvalent en <strong>conception mécanique</strong>, <strong>simulation numérique</strong> et <strong>guidage-commande</strong>. Mon parcours associe une formation généraliste solide à une spécialisation dans les véhicules aérospatiaux.</p>
-<p class="desktop-only">Mes projets, menés en équipe, relient <strong>modélisation et validation expérimentale</strong>, du dimensionnement d’un frein d’avion à la recherche sur l’optimisation de trajectoires pour des applications aux <strong>drones autonomes</strong>. Lors de mon stage de recherche au <strong>CNRS@CREATE, à Singapour</strong>, j’ai travaillé dans un environnement de recherche international de haut niveau sur la planification, l’évitement des collisions et le suivi de trajectoire, en confrontant les simulations à des essais sur rovers.</p>
+<p class="desktop-only">Je suis Mathis BENCHIKH, élève-ingénieur en double diplôme aux <strong>Arts et Métiers</strong> et à <strong>Cranfield University</strong>, où je prépare le MSc Aerospace Vehicle Design. Passionné depuis l’enfance par le vol et l’exploration, je développe un profil polyvalent en conception mécanique, simulation numérique et guidage-commande. Mon parcours associe une formation généraliste solide à une spécialisation dans les véhicules aérospatiaux.</p>
+<p class="desktop-only">Mes projets, menés en équipe, relient modélisation et validation expérimentale, du dimensionnement d’un frein d’avion à la recherche sur l’optimisation de trajectoires pour des applications aux drones autonomes. Lors de mon stage de recherche au <strong>CNRS@CREATE, à Singapour</strong>, j’ai travaillé dans un environnement de recherche international de haut niveau sur la planification, l’évitement des collisions et le suivi de trajectoire, en confrontant les simulations à des essais sur rovers.</p>
 <p class="desktop-only">Je recherche un <strong>stage de master thesis de 4 à 6 mois dans l’aérospatial, à partir de mai 2027</strong>, au sein d’un grand groupe. Je souhaite contribuer à des projets industriels de R&amp;D ambitieux tout en approfondissant mon expertise en ingénierie aérospatiale.</p>
-<p class="mobile-only mobile-summary">Élève-ingénieur en double diplôme aux <strong>Arts et Métiers</strong> et à <strong>Cranfield University</strong>, je prépare le <strong>MSc Aerospace Vehicle Design</strong>. Mes projets associent conception mécanique, simulation numérique et validation expérimentale. Mon parcours m’a notamment conduit au <strong>CNRS@CREATE, à Singapour</strong>, pour travailler sur l’optimisation de trajectoires appliquée aux drones autonomes.<br/><br/><strong>Je recherche un stage de 4 à 6 mois dans l’aérospatial dès mai 2027.</strong></p>
+<p class="mobile-only mobile-summary">Élève-ingénieur en double diplôme aux <strong>Arts et Métiers</strong> et à <strong>Cranfield University</strong>, je prépare le MSc Aerospace Vehicle Design. Mes projets associent conception mécanique, simulation numérique et validation expérimentale. Mon parcours m’a notamment conduit au <strong>CNRS@CREATE, à Singapour</strong>, pour travailler sur l’optimisation de trajectoires appliquée aux drones autonomes.<br/><br/><strong>Je recherche un stage de 4 à 6 mois dans l’aérospatial dès mai 2027.</strong></p>
 <div style="margin-top: 25px;">
 <a class="action-link" href="resume.html">Voir le CV complet</a>
 </div>
 </div>
-<!-- ===== Profile Picture ===== -->
-<div class="col-4 dashboard-portrait slide-up delay-2" style="height: 100%;">
-<div class="dashboard-portrait-frame" style="width: 100%; height: 100%; border: 1px solid rgba(255,255,255,0.1); padding: 5px;">
-<img alt="Portrait de Mathis Benchikh" class="dashboard-portrait-image" width="1065" height="1600" fetchpriority="high" src="../assets/images/personal/portrait-mathis-2.jpeg" style="width: 100%; height: 100%; object-fit: cover;"/>
+<div class="dashboard-portrait slide-up delay-2">
+<img alt="Portrait de Mathis Benchikh" class="dashboard-portrait-image" width="1065" height="1600" fetchpriority="high" src="../assets/images/personal/portrait-mathis-2.jpeg"/>
 </div>
 </div>
 <!-- ===== Card (2) : Professional Experience ===== -->
@@ -167,7 +136,7 @@
 <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.95) 15%, rgba(15,23,42,0.5) 50%, transparent 100%);"></div>
 </div>
 <div style="position: relative; z-index: 10; padding: 30px; width: 100%;">
-<span style="background-color: #ef4444; color: #fff; padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: inline-block; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+<span class="dashboard-card-label">
         Recherche · Industrie
       </span>
 <h3 style="margin: 5px 0 10px 0; font-size: 1.8rem; color: #fff;">
@@ -190,7 +159,7 @@
 <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.95) 20%, rgba(15,23,42,0.5) 55%, transparent 100%);"></div>
 </div>
 <div style="position: relative; z-index: 10; padding: 30px; width: 100%;">
-<span style="background-color: #f59e0b; color: #0f172a; padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: inline-block; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+<span class="dashboard-card-label">
         Conception · Simulation
       </span>
 <h3 style="margin: 5px 0 10px 0; font-size: 1.8rem; color: #fff;">Mes projets d’ingénierie</h3>
@@ -209,7 +178,7 @@
 <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.95) 15%, rgba(15,23,42,0.5) 50%, transparent 100%);"></div>
 </div>
 <div style="position: relative; z-index: 10; padding: 30px; width: 100%;">
-<span style="background-color: #8b5cf6; color: #fff; padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: inline-block; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+<span class="dashboard-card-label">
         Formation
       </span>
 <h3 style="margin: 5px 0 10px 0; font-size: 1.8rem; color: #fff;">
@@ -277,7 +246,14 @@
 </section>
 </div>
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner footer-bottom">
+    <span>&copy; 2026 Mathis Benchikh</span>
+    <a href="https://www.linkedin.com/in/mathis-benchikh-968475348/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="mailto:benchikh.mathis@gmail.com">Contact</a>
+  </div>
+</footer>
 </div>
-<script src="../assets/js/script.js?v=12"></script>
+<script src="../assets/js/script.js?v=13"></script>
 </body>
 </html>
