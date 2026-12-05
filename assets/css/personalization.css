@@ -384,3 +384,7 @@
       linear-gradient(to right, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.88) min(580px, 56%), rgba(15, 23, 42, 0.72) min(804px, 80%), rgba(15, 23, 42, 0.19) 100%);
   }
 }
+
+.project-featured-link[target="_blank"]::after {
+  content: "\2197" / "";
+}
