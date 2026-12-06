@@ -22,7 +22,7 @@
 <script defer src="../assets/js/analytics-config.js?v=1"></script>
 <script defer src="../assets/js/analytics.js?v=2"></script>
 <link rel="stylesheet" href="../assets/css/site-navigation.css?v=7"/>
-<link rel="stylesheet" href="../assets/css/resume.css"/>
+<link rel="stylesheet" href="../assets/css/resume.css?v=5"/>
 <link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
 </head>
 <body class="homepage resume-page">
@@ -57,6 +57,7 @@
       <a class="resume-download" id="resume-download" href="../assets/documents/resume/cv-mathis-benchikh-en.pdf?v=20261129-1" download="Mathis_Benchikh_CV_EN.pdf">
         <span id="resume-download-label">Download PDF (EN)</span>
       </a>
+      <button type="button" class="resume-expand" aria-haspopup="dialog" aria-controls="resume-fullscreen" hidden>Full screen <span aria-hidden="true">⤢</span></button>
     </div>
   </header>
   <div class="resume-toolbar" role="group" aria-label="CV zoom" hidden>
@@ -65,12 +66,23 @@
       <output class="resume-zoom-level" aria-live="polite">100 %</output>
       <button type="button" data-resume-zoom="in" aria-label="Zoom in">+</button>
     </div>
-    <button type="button" data-resume-zoom="fit">Fit to width</button>
+    <div class="resume-fit-options">
+      <button type="button" data-resume-zoom="page" aria-pressed="false">Full page</button>
+      <button type="button" data-resume-zoom="fit">Fit to width</button>
+    </div>
   </div>
   <p class="resume-status" role="status">Use the links above to read or download the CV.</p>
-  <div class="resume-viewport" role="region" aria-label="CV preview" tabindex="0" hidden>
-    <div class="resume-pages"></div>
+  <div class="resume-reader">
+    <div class="resume-viewport" role="region" aria-label="CV preview" tabindex="0" hidden>
+      <div class="resume-pages"></div>
+    </div>
   </div>
+  <dialog class="resume-fullscreen" id="resume-fullscreen" aria-label="CV in full screen">
+    <div class="resume-fullscreen-header">
+      <button type="button" class="resume-close" autofocus>Close</button>
+    </div>
+    <div class="resume-fullscreen-reader"></div>
+  </dialog>
 </main>
 <footer class="site-footer">
   <div class="site-footer-inner footer-bottom">
@@ -82,7 +94,7 @@
 </footer>
 </div>
 <script src="../assets/js/script.js?v=13"></script>
-<script src="../assets/js/resume.js?v=2"></script>
+<script src="../assets/js/resume.js?v=5"></script>
 </body>
 </html>
 

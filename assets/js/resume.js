@@ -12,9 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewport = document.querySelector('.resume-viewport');
   const sheets = document.querySelector('.resume-pages');
   const status = document.querySelector('.resume-status');
+  const reader = document.querySelector('.resume-reader');
+  const toolbarHome = toolbar.parentElement;
+  const expand = document.querySelector('.resume-expand');
+  const fullscreen = document.querySelector('.resume-fullscreen');
+  const fullscreenReader = fullscreen.querySelector('.resume-fullscreen-reader');
+  const fullscreenHeader = fullscreen.querySelector('.resume-fullscreen-header');
+  const close = fullscreen.querySelector('.resume-close');
   const zoomOut = toolbar.querySelector('[data-resume-zoom="out"]');
   const zoomIn = toolbar.querySelector('[data-resume-zoom="in"]');
   const fit = toolbar.querySelector('[data-resume-zoom="fit"]');
+  const fullPage = toolbar.querySelector('[data-resume-zoom="page"]');
   const scaleLabel = toolbar.querySelector('.resume-zoom-level');
   const formatScale = new Intl.NumberFormat(language, { style: 'percent' });
   const minZoom = 0.75;
@@ -27,7 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let documentId = 0;
   let renderId = 0;
   let renderedWidth = 0;
+  let renderedHeight = 0;
   let zoom = 1;
+  let pageFit = false;
+  let inlineView;
+
+  function visibleHeight() {
+    return pageFit && fullscreen.open ? viewport.clientHeight : 0;
+  }
 
   function cancelRendering() {
     renderId += 1;
@@ -36,8 +51,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showReadError() {
+    if (fullscreen.open) fullscreen.close();
     viewport.hidden = true;
     toolbar.hidden = true;
+    expand.hidden = true;
     status.textContent = french
       ? 'L’aperçu est indisponible. Ouvrez ou téléchargez le PDF ci-dessus.'
       : 'The preview is unavailable. Use the links above to open or download the PDF.';
@@ -64,22 +81,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  async function render() {
+  async function render(resetPosition = false) {
     cancelRendering();
     const id = renderId;
     const width = viewport.clientWidth;
+    const height = visibleHeight();
     if (!width || !pages.length) return;
     renderedWidth = width;
+    renderedHeight = height;
 
-    const oldWidth = viewport.scrollWidth;
-    const center = (viewport.scrollLeft + width / 2) / oldWidth;
+    const viewHeight = viewport.clientHeight;
+    const centerX = (viewport.scrollLeft + width / 2) / Math.max(viewport.scrollWidth, 1);
+    const centerY = (viewport.scrollTop + viewHeight / 2) / Math.max(viewport.scrollHeight, 1);
     const content = document.createDocumentFragment();
     const jobs = [];
 
     try {
       for (const { page, text, annotations } of pages) {
         const original = page.getViewport({ scale: 1 });
-        const layout = page.getViewport({ scale: width * zoom / original.width });
+        const widthScale = width / original.width;
+        const baseScale = height ? Math.min(widthScale, height / original.height) : widthScale;
+        const layout = page.getViewport({ scale: baseScale * zoom });
+        if (jobs.length === 0) {
+          scaleLabel.textContent = formatScale.format(fullscreen.open ? layout.scale : zoom);
+          zoomOut.disabled = zoom <= minZoom;
+          zoomIn.disabled = zoom >= maxZoom;
+          fullPage.setAttribute('aria-pressed', String(Boolean(height) && zoom === 1));
+          fit.disabled = !fullscreen.open && zoom === 1;
+          fit.setAttribute('aria-pressed', String(fullscreen.open && !height && zoom === 1));
+        }
         const resolution = Math.min(window.devicePixelRatio || 1, 2,
           Math.sqrt(9_000_000 / (layout.width * layout.height)));
         const sheet = document.createElement('div');
@@ -115,8 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (id !== renderId) return;
       renderTasks = [];
       sheets.replaceChildren(content);
-      viewport.scrollLeft = center * viewport.scrollWidth - width / 2;
+      viewport.scrollLeft = resetPosition ? 0 : centerX * viewport.scrollWidth - width / 2;
+      viewport.scrollTop = resetPosition ? 0 : centerY * viewport.scrollHeight - viewHeight / 2;
       toolbar.hidden = false;
+      expand.hidden = typeof fullscreen.showModal !== 'function';
       status.hidden = true;
     } catch (error) {
       if (id === renderId) {
@@ -145,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sheets.replaceChildren();
     viewport.hidden = true;
     toolbar.hidden = true;
+    expand.hidden = true;
     status.textContent = french ? 'Chargement du CV…' : 'Loading the CV…';
     status.hidden = false;
 
@@ -163,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (id !== documentId) return;
       pages = records;
       viewport.hidden = false;
-      render();
+      render(true);
     } catch (error) {
       if (id === documentId) {
         console.warn('CV preview could not load.', error);
@@ -172,23 +205,51 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function setZoom(value) {
-    zoom = value;
-    scaleLabel.textContent = formatScale.format(value);
-    zoomOut.disabled = value <= minZoom;
-    zoomIn.disabled = value >= maxZoom;
-    fit.disabled = value === 1;
-    if (pages.length) render();
+  function setFit(usePageHeight) {
+    pageFit = usePageHeight;
+    zoom = 1;
+    render(true);
   }
 
-  zoomOut.addEventListener('click', () => setZoom(Math.max(minZoom, zoom - 0.25)));
-  zoomIn.addEventListener('click', () => setZoom(Math.min(maxZoom, zoom + 0.25)));
-  fit.addEventListener('click', () => setZoom(1));
+  zoomOut.addEventListener('click', () => {
+    zoom = Math.max(minZoom, zoom - 0.25);
+    render();
+  });
+  zoomIn.addEventListener('click', () => {
+    zoom = Math.min(maxZoom, zoom + 0.25);
+    render();
+  });
+  fullPage.addEventListener('click', () => setFit(true));
+  fit.addEventListener('click', () => setFit(false));
+
+  expand.addEventListener('click', () => {
+    inlineView = { zoom, left: viewport.scrollLeft, top: viewport.scrollTop };
+    fullscreenHeader.append(toolbar);
+    fullscreenReader.append(viewport);
+    fullscreen.showModal();
+    setFit(false);
+  });
+  close.addEventListener('click', () => fullscreen.close());
+  fullscreen.addEventListener('close', async () => {
+    toolbarHome.insertBefore(toolbar, status);
+    reader.append(viewport);
+    zoom = inlineView.zoom;
+    if (viewport.hidden) return;
+    const previousView = inlineView;
+    expand.focus({ preventScroll: true });
+    await render(true);
+    if (!fullscreen.open && previousView === inlineView) {
+      viewport.scrollTo(previousView.left, previousView.top);
+    }
+  });
+
   new ResizeObserver(() => {
-    if (viewport.clientWidth && viewport.clientWidth !== renderedWidth && pages.length) render();
+    if (pages.length && viewport.clientWidth &&
+        (viewport.clientWidth !== renderedWidth || visibleHeight() !== renderedHeight)) {
+      render();
+    }
   }).observe(viewport);
 
-  setZoom(1);
   document.querySelector('.resume-language-options').hidden = false;
   versions.forEach((button) => button.addEventListener('click', () => selectVersion(button)));
   selectVersion(versions.find((button) => button.dataset.resumeLanguage === language) || versions[0]);
