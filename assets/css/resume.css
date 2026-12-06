@@ -271,3 +271,9 @@ html:has(.resume-fullscreen[open]) {
     padding-inline: 0.45rem;
   }
 }
+
+@media (max-width: 767px), (max-width: 959px) and (pointer: coarse) {
+  .resume-main .resume-expand {
+    display: none;
+  }
+}

@@ -22,7 +22,8 @@
 <script defer src="../assets/js/analytics.js?v=1"></script>
 <link rel="stylesheet" href="../assets/css/site-navigation.css?v=7"/>
 <link rel="stylesheet" href="../assets/css/navigation-transition.css?v=3" data-navigation-transition/>
-<link rel="stylesheet" href="../assets/css/portfolio-extras.css?v=4"/>
+<link rel="stylesheet" href="../assets/css/portfolio-extras.css?v=5"/>
+<script defer src="../assets/js/contact.js?v=1"></script>
 </head>
 <body class="homepage contact-page">
 <script src="../assets/js/navigation-transition.js?v=4"></script>
@@ -49,11 +50,16 @@
     <p class="contact-intro">Une question sur mon parcours, une idée de projet ou tout simplement envie d’échanger ? Quel que soit le sujet, vous pouvez m’écrire par e-mail ou sur LinkedIn.</p>
     <ul class="contact-links" aria-label="Me contacter">
       <li>
-        <a class="contact-link" href="mailto:benchikh.mathis@gmail.com">
+        <div class="contact-link contact-email">
           <span class="contact-link-channel">E-mail</span>
-          <span class="contact-link-detail">benchikh.mathis@gmail.com</span>
-          <span class="contact-link-arrow" aria-hidden="true">↗</span>
-        </a>
+          <div class="contact-email-actions">
+            <a class="contact-link-detail" href="mailto:benchikh.mathis@gmail.com">benchikh.mathis@gmail.com</a>
+            <button class="contact-copy" type="button" aria-label="Copier l’adresse e-mail" title="Copier l’adresse e-mail" data-copied="Adresse copiée." data-copy-error="Copie indisponible. Sélectionnez l’adresse pour la copier." hidden>
+              <span class="contact-copy-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="contact-copy-status" role="status"></p>
+        </div>
       </li>
       <li>
         <a class="contact-link" href="https://www.linkedin.com/in/mathis-benchikh-968475348/">
