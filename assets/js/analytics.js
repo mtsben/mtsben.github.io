@@ -1,15 +1,14 @@
-/* GA4 basic consent mode: load the Google tag only after an explicit opt-in. */
+/* Load Microsoft Clarity only after explicit consent to session replay. */
 (function () {
   "use strict";
 
   const siteRoot = new URL("../../", document.currentScript.src);
   const config = window.PORTFOLIO_ANALYTICS_CONFIG || {};
-  const measurementId = config.measurementId || "";
-  const enabled = /^G-[A-Z0-9]{6,}$/.test(measurementId)
+  const projectId = config.projectId || "";
+  const enabled = /^[a-z0-9]+$/.test(projectId)
     && window.location.hostname === config.hostname;
-  const storageKey = "portfolio-analytics-consent-v1";
+  const storageKey = "portfolio-clarity-consent-v1";
   const consentLifetime = 180 * 24 * 60 * 60 * 1000;
-  const disableKey = "ga-disable-" + measurementId;
   let memoryConsent = null;
   let useMemoryConsent = false;
   let started = false;
@@ -20,24 +19,24 @@
 
   const copy = {
     fr: {
-      title: "Statistiques de visite",
-      description: "Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites, les retours sur le site et les clics sur les CV et rapports. Votre choix est conservé pendant 6 mois. Le portfolio reste accessible si vous refusez.",
+      title: "Statistiques et rejeu de session",
+      description: "Avec votre accord, Microsoft Clarity utilise des cookies pour mesurer les visites et reconstituer votre navigation sur le portfolio (pages vues, clics et défilement). Cela m’aide à améliorer le site. Votre choix est conservé 6 mois. Vous pouvez continuer à naviguer si vous refusez.",
       accept: "Accepter", reject: "Refuser", settings: "Choix des cookies",
       privacy: "Confidentialité", close: "Fermer",
-      accepted: "Vous avez accepté la mesure d’audience.",
-      rejected: "Vous avez refusé la mesure d’audience.",
-      pending: "La mesure d’audience attend votre accord.",
-      inactive: "La mesure d’audience n’est pas activée."
+      accepted: "Vous avez accepté les statistiques et le rejeu de session.",
+      rejected: "Vous avez refusé les statistiques et le rejeu de session.",
+      pending: "Microsoft Clarity attend votre accord.",
+      inactive: "Microsoft Clarity est désactivé."
     },
     en: {
-      title: "Visitor statistics",
-      description: "With your permission, Google Analytics uses cookies to measure visits, return visits and clicks on CVs and reports. Your choice is saved for 6 months. You can browse the portfolio if you decline.",
+      title: "Visitor statistics and session replay",
+      description: "With your permission, Microsoft Clarity uses cookies to measure visits and replay how you browse the portfolio (pages viewed, clicks and scrolling). This helps me improve the site. Your choice is saved for 6 months. You can continue browsing if you decline.",
       accept: "Accept", reject: "Decline", settings: "Cookie choices",
       privacy: "Privacy", close: "Close",
-      accepted: "You have accepted audience measurement.",
-      rejected: "You have declined audience measurement.",
-      pending: "Audience measurement is waiting for your permission.",
-      inactive: "Audience measurement is not enabled."
+      accepted: "You have accepted visitor statistics and session replay.",
+      rejected: "You have declined visitor statistics and session replay.",
+      pending: "Microsoft Clarity is waiting for your permission.",
+      inactive: "Microsoft Clarity is disabled."
     }
   };
 
@@ -60,11 +59,11 @@
     return enabled && readConsent()?.choice === "accepted";
   }
 
-  function clearAnalyticsCookies() {
+  function clearCookies(pattern) {
     document.cookie.split(";").forEach(function (cookie) {
       const name = cookie.trim().split("=")[0];
-      if (!/^_ga(?:_|$)/.test(name)) return;
-      ["", "; domain=" + window.location.hostname, "; domain=." + window.location.hostname]
+      if (!pattern.test(name)) return;
+      ["", "; domain=" + window.location.hostname]
         .forEach(function (domain) {
           document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax" + domain;
         });
@@ -72,54 +71,27 @@
   }
 
   function stopTracking() {
-    window[disableKey] = true;
-    clearAnalyticsCookies();
     if (started) {
-      // Unload all Google listeners too; the next page reads the saved refusal.
+      window.clarity("consentv2", { analytics_Storage: "denied", ad_Storage: "denied" });
+    }
+    clearCookies(/^_(?:clck|clsk)$/);
+    if (started) {
+      // Unload the recorder, including its cookieless mode, after withdrawal.
       window.location.reload();
     }
-  }
-
-  function pageLocation() {
-    const url = new URL(window.location.href);
-    const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-    const query = new URLSearchParams();
-    campaignKeys.forEach(function (key) {
-      const value = url.searchParams.get(key);
-      if (value && /^[a-zA-Z0-9_-]{1,80}$/.test(value)) query.set(key, value);
-    });
-    return url.origin + url.pathname + (query.size ? "?" + query.toString() : "");
   }
 
   function startTracking() {
     if (started || !hasConsent()) return;
     started = true;
-    window[disableKey] = false;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("consent", "default", {
-      analytics_storage: "denied", ad_storage: "denied",
-      ad_user_data: "denied", ad_personalization: "denied"
-    });
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    window.gtag("js", new Date());
-    let referrer = "";
-    try { referrer = new URL(document.referrer).origin; } catch (_) { /* No referrer. */ }
-    window.gtag("config", measurementId, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_domain: "none",
-      cookie_path: "/",
-      cookie_expires: consentLifetime / 1000,
-      cookie_update: false,
-      cookie_flags: "SameSite=Lax;Secure",
-      page_location: pageLocation(),
-      page_referrer: referrer,
-      content_group: language()
-    });
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity("consentv2", { analytics_Storage: "granted", ad_Storage: "denied" });
+    window.clarity("set", "site_language", language());
     const tag = document.createElement("script");
     tag.async = true;
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    tag.src = "https://www.clarity.ms/tag/" + projectId;
     document.head.appendChild(tag);
   }
 
@@ -175,7 +147,7 @@
     controls.appendChild(privacyLink);
     footer.appendChild(controls);
     if (enabled) {
-      window[disableKey] = true;
+      clearCookies(/^_ga(?:_|$)/);
       settingsButton = document.createElement("button");
       settingsButton.type = "button";
       settingsButton.dataset.analyticsPreferences = "";
@@ -211,16 +183,15 @@
         if (!link) return;
         const url = new URL(link.href, window.location.href);
         if (url.protocol === "mailto:") {
-          window.gtag("event", "contact_click", { contact_method: "email", site_language: language() });
+          window.clarity("event", "contact_click");
         } else if (url.origin === window.location.origin && /\.pdf$/i.test(url.pathname)) {
           const isCV = url.pathname.includes("/documents/resume/");
           const eventName = isCV ? (link.id === "resume-open" ? "cv_open" : "cv_download") : "report_download";
-          window.gtag("event", eventName, {
-            document_name: decodeURIComponent(url.pathname.split("/").pop()),
-            document_language: /-fr\.pdf$/i.test(url.pathname) ? "fr"
-              : /-en\.pdf$/i.test(url.pathname) ? "en" : "unspecified",
-            site_language: language(), transport_type: "beacon"
-          });
+          window.clarity("event", eventName);
+          if (isCV) {
+            const cvLanguage = url.pathname.match(/-(fr|en)\.pdf$/i)?.[1];
+            if (cvLanguage) window.clarity("set", "cv_language", cvLanguage);
+          }
         }
       });
       const synchronizeConsent = function () {
@@ -234,7 +205,7 @@
       window.addEventListener("pageshow", synchronizeConsent);
       window.setInterval(synchronizeConsent, 60000);
       if (hasConsent()) startTracking();
-      else clearAnalyticsCookies();
+      else stopTracking();
     }
     const observer = new MutationObserver(refresh);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

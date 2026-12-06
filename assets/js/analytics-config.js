@@ -1,7 +1,6 @@
-/* Public GA4 configuration. The measurement ID is not a secret. */
+/* Public Microsoft Clarity configuration. */
 window.PORTFOLIO_ANALYTICS_CONFIG = Object.freeze({
-  // Set the ID from Google Analytics > Admin > Data streams > Web.
-  // An empty ID keeps analytics and its consent banner disabled.
-  measurementId: "G-QV99Q42D71",
+  // An empty project ID disables the tag and its consent banner.
+  projectId: "zol2eaewul",
   hostname: "mtsben.github.io"
 });
